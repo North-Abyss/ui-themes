@@ -1,0 +1,299 @@
+/**
+ * ==============================================================================
+ * Universal UI Layouts — Application Blueprint Templates (02_app_layouts.css)
+ * Dispensable, auto-themed, responsive templates for future projects:
+ * google-search, social-stream, ai-chat, book-reader, split-pane, kanban-board
+ * ==============================================================================
+ */
+
+/* Common App Shell Frame */
+.ui-app-frame {
+  background: var(--theme-bg);
+  color: var(--theme-text);
+  border: var(--theme-border);
+  border-radius: min(var(--theme-border-radius, 14px), 18px);
+  overflow: hidden;
+  font-family: var(--theme-font, inherit);
+  box-shadow: var(--theme-shadow);
+}
+
+/* --------------------------------------------------------------------------
+   A. Google Search & Knowledge Hub (.ui-tpl-google)
+   -------------------------------------------------------------------------- */
+.ui-tpl-google {
+  display: flex;
+  flex-direction: column;
+  min-height: 460px;
+}
+.ui-tpl-google-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.9rem 1.25rem;
+  background: var(--theme-surface);
+  border-bottom: var(--theme-border-subtle);
+}
+.ui-tpl-google-bar {
+  flex: 1 1 280px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.48rem 0.9rem;
+  background: var(--theme-surface-container);
+  border: var(--theme-border);
+  border-radius: var(--theme-btn-radius, 9999px);
+}
+.ui-tpl-google-bar input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: var(--theme-text);
+  font-size: 0.88rem;
+  outline: none;
+}
+.ui-tpl-google-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(240px, 0.95fr);
+  gap: 1.5rem;
+  padding: 1.25rem;
+}
+.ui-tpl-serp-item {
+  padding: 0.85rem 0;
+  border-bottom: var(--theme-border-subtle);
+}
+.ui-tpl-serp-url {
+  font-size: 0.74rem;
+  color: var(--theme-text-muted);
+  margin-bottom: 0.2rem;
+}
+.ui-tpl-serp-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--theme-primary);
+  margin-bottom: 0.25rem;
+}
+.ui-tpl-knowledge-card {
+  background: var(--theme-surface);
+  border: var(--theme-border);
+  border-radius: min(var(--theme-border-radius, 12px), 16px);
+  padding: 1.1rem;
+  height: fit-content;
+  box-shadow: var(--theme-shadow-sm);
+}
+
+/* --------------------------------------------------------------------------
+   B. Social Media 3-Column Feed (.ui-tpl-social)
+   -------------------------------------------------------------------------- */
+.ui-tpl-social {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr) 230px;
+  min-height: 480px;
+}
+.ui-tpl-social-nav {
+  background: var(--theme-surface);
+  border-right: var(--theme-border-subtle);
+  padding: 1rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.ui-tpl-social-feed {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+.ui-tpl-post-card {
+  background: var(--theme-surface);
+  border: var(--theme-border);
+  border-radius: min(var(--theme-border-radius, 12px), 16px);
+  padding: 0.95rem;
+  box-shadow: var(--theme-shadow-sm);
+}
+.ui-tpl-social-aside {
+  background: var(--theme-surface-container);
+  border-left: var(--theme-border-subtle);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* --------------------------------------------------------------------------
+   C. Futuristic AI Chat & Prompt Hub (.ui-tpl-aichat)
+   -------------------------------------------------------------------------- */
+.ui-tpl-aichat {
+  display: grid;
+  grid-template-columns: 215px minmax(0, 1fr);
+  min-height: 480px;
+}
+.ui-tpl-aichat-side {
+  background: var(--theme-surface);
+  border-right: var(--theme-border-subtle);
+  padding: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.ui-tpl-aichat-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.25rem;
+  background-image: var(--theme-canvas-pattern, radial-gradient(rgba(127,127,127,0.18) 1px, transparent 1px));
+  background-size: var(--theme-canvas-size, 18px 18px);
+  gap: 1.15rem;
+}
+.ui-tpl-aichat-box {
+  width: 100%;
+  max-width: 560px;
+  background: var(--theme-surface);
+  border: var(--theme-border);
+  border-radius: min(var(--theme-border-radius, 16px), 20px);
+  padding: 0.95rem 1.1rem;
+  box-shadow: var(--theme-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* --------------------------------------------------------------------------
+   D. Book Reader / Editorial Focus (.ui-tpl-reader)
+   -------------------------------------------------------------------------- */
+.ui-tpl-reader {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  min-height: 460px;
+}
+.ui-tpl-reader-toc {
+  background: var(--theme-surface-container);
+  border-right: var(--theme-border-subtle);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.ui-tpl-reader-page {
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.ui-tpl-reader-prose {
+  width: 100%;
+  max-width: 58ch;
+  line-height: 1.75;
+  font-size: 0.95rem;
+}
+
+/* --------------------------------------------------------------------------
+   E. Master-Detail Split Pane (.ui-tpl-split)
+   -------------------------------------------------------------------------- */
+.ui-tpl-split {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  min-height: 460px;
+}
+.ui-tpl-split-list {
+  background: var(--theme-surface);
+  border-right: var(--theme-border-subtle);
+  display: flex;
+  flex-direction: column;
+}
+.ui-tpl-split-item {
+  padding: 0.75rem 0.9rem;
+  border-bottom: var(--theme-border-subtle);
+  cursor: pointer;
+}
+.ui-tpl-split-item.active {
+  background: var(--theme-primary-container);
+  border-left: 3px solid var(--theme-primary);
+}
+.ui-tpl-split-detail {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+/* --------------------------------------------------------------------------
+   F. Kanban Workflow Board (.ui-tpl-kanban)
+   -------------------------------------------------------------------------- */
+.ui-tpl-kanban {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(210px, 1fr));
+  gap: 0.9rem;
+  padding: 1rem;
+  overflow-x: auto;
+  min-height: 440px;
+}
+.ui-tpl-kanban-col {
+  background: var(--theme-surface-container);
+  border: var(--theme-border-subtle);
+  border-radius: min(var(--theme-border-radius, 12px), 14px);
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+.ui-tpl-kanban-card {
+  background: var(--theme-surface);
+  border: var(--theme-border);
+  border-radius: min(var(--theme-border-radius, 8px), 12px);
+  padding: 0.75rem;
+  box-shadow: var(--theme-shadow-sm);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Frame Rules (Triggered inside Device Frame & Real Viewports)
+   -------------------------------------------------------------------------- */
+.ui-device-tablet .ui-tpl-social,
+.ui-device-mobile .ui-tpl-social {
+  grid-template-columns: 1fr;
+}
+.ui-device-tablet .ui-tpl-social-nav,
+.ui-device-tablet .ui-tpl-social-aside,
+.ui-device-mobile .ui-tpl-social-nav,
+.ui-device-mobile .ui-tpl-social-aside,
+.ui-device-mobile .ui-tpl-aichat-side,
+.ui-device-mobile .ui-tpl-reader-toc,
+.ui-device-mobile .ui-tpl-split-list {
+  display: none;
+}
+.ui-device-tablet .ui-tpl-google-body,
+.ui-device-mobile .ui-tpl-google-body,
+.ui-device-mobile .ui-tpl-aichat,
+.ui-device-mobile .ui-tpl-reader,
+.ui-device-mobile .ui-tpl-split {
+  grid-template-columns: 1fr;
+}
+.ui-device-mobile .ui-tpl-kanban {
+  grid-template-columns: 1fr;
+}
+
+@media (max-width: 900px) {
+  .ui-tpl-google-body,
+  .ui-tpl-social {
+    grid-template-columns: 1fr;
+  }
+  .ui-tpl-social-nav,
+  .ui-tpl-social-aside {
+    display: none;
+  }
+}
+
+@media (max-width: 680px) {
+  .ui-tpl-aichat,
+  .ui-tpl-reader,
+  .ui-tpl-split,
+  .ui-tpl-kanban {
+    grid-template-columns: 1fr;
+  }
+  .ui-tpl-aichat-side,
+  .ui-tpl-reader-toc {
+    display: none;
+  }
+}

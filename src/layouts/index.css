@@ -1,0 +1,10 @@
+/**
+ * ==============================================================================
+ * Master Layout Entrypoint (src/layouts/index.css)
+ * Aggregates responsive shell & application layout shapes
+ * ==============================================================================
+ */
+
+@import "./00_layout_base.css";
+@import "./01_shell_layouts.css";
+@import "./02_app_layouts.css";

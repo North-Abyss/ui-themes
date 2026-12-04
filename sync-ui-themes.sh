@@ -33,6 +33,7 @@ UPSTREAM_RAW="https://raw.githubusercontent.com/North-Abyss/ui-themes/main"
 LOCAL_FALLBACK="${UI_THEMES_LOCAL_DIR:-}"
 TARGET_DIR=""
 MINIFIED_ONLY=false
+WITH_LAYOUTS=false
 CHECK_ONLY=false
 
 show_help() {
@@ -42,7 +43,8 @@ show_help() {
     echo ""
     echo "Options:"
     echo "  --dest <dir>       Target directory (default: detects ./src/themes, ./assets/css, or ./vendor)"
-    echo "  --minified-only    Download only the minified CSS bundle"
+    echo "  --with-layouts     Also sync universal-layouts & unified universal-ui CSS bundles"
+    echo "  --minified-only    Download only the minified CSS bundle(s)"
     echo "  --check            Check upstream version/SHA without writing files"
     echo "  -h, --help         Show this help dialog"
     echo ""
@@ -53,6 +55,7 @@ show_help() {
 while [[ "$#" -gt 0 ]]; do
     case "$1" in
         --dest) TARGET_DIR="$2"; shift 2 ;;
+        --with-layouts|--all) WITH_LAYOUTS=true; shift ;;
         --minified-only) MINIFIED_ONLY=true; shift ;;
         --check) CHECK_ONLY=true; shift ;;
         -h|--help) show_help ;;
@@ -125,6 +128,15 @@ if [[ "$MINIFIED_ONLY" != true ]]; then
     fetch_file "$CSS_UNMIN"
 fi
 fetch_file "$CSS_MIN"
+
+if [[ "$WITH_LAYOUTS" == true ]]; then
+    if [[ "$MINIFIED_ONLY" != true ]]; then
+        fetch_file "universal-layouts.css"
+        fetch_file "universal-ui.css"
+    fi
+    fetch_file "universal-layouts.min.css"
+    fetch_file "universal-ui.min.css"
+fi
 
 echo -e "\n${BOLD}${GREEN}✨ Universal UI Themes successfully synced!${NC}"
 echo -e "${BLUE}----------------------------------------------------------------${NC}"

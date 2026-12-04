@@ -43,21 +43,34 @@ cat src/tokens/primitives.css \
     src/presets/26_swiss_modernism.css \
     src/presets/27_vaporwave.css > dist/universal-themes.css
 
+cat src/layouts/00_layout_base.css \
+    src/layouts/01_shell_layouts.css \
+    src/layouts/02_app_layouts.css > dist/universal-layouts.css
+
+cat dist/universal-themes.css dist/universal-layouts.css > dist/universal-ui.css
+
 python3 -c "
 import re
-with open('dist/universal-themes.css', 'r', encoding='utf-8') as f:
-    css = f.read()
+def minify(src_path, dst_path):
+    with open(src_path, 'r', encoding='utf-8') as f:
+        css = f.read()
+    css = re.sub(r'/\*[\s\S]*?\*/', '', css)
+    css = re.sub(r'\s+', ' ', css)
+    css = re.sub(r'\s*([\{\}:;,])\s*', r'\1', css)
+    css = re.sub(r';\}', '}', css)
+    with open(dst_path, 'w', encoding='utf-8') as f:
+        f.write(css.strip())
 
-css = re.sub(r'/\*[\s\S]*?\*/', '', css)
-css = re.sub(r'\s+', ' ', css)
-css = re.sub(r'\s*([\{\}:;,])\s*', r'\1', css)
-css = re.sub(r';\}', '}', css)
-
-with open('dist/universal-themes.min.css', 'w', encoding='utf-8') as f:
-    f.write(css.strip())
+minify('dist/universal-themes.css', 'dist/universal-themes.min.css')
+minify('dist/universal-layouts.css', 'dist/universal-layouts.min.css')
+minify('dist/universal-ui.css', 'dist/universal-ui.min.css')
 "
 
 chmod +x build.sh 2>/dev/null || true
 echo "✅ Generated dist/universal-themes.css ($(wc -c < dist/universal-themes.css) bytes)"
 echo "✅ Generated dist/universal-themes.min.css ($(wc -c < dist/universal-themes.min.css) bytes)"
+echo "✅ Generated dist/universal-layouts.css ($(wc -c < dist/universal-layouts.css) bytes)"
+echo "✅ Generated dist/universal-layouts.min.css ($(wc -c < dist/universal-layouts.min.css) bytes)"
+echo "✅ Generated dist/universal-ui.css ($(wc -c < dist/universal-ui.css) bytes)"
+echo "✅ Generated dist/universal-ui.min.css ($(wc -c < dist/universal-ui.min.css) bytes)"
 echo "✨ Distribution build complete!"

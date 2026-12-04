@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="material3">
+<html lang="en" data-theme="material3" data-layout="classic-stack">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -4018,7 +4018,7 @@
     pre code {
       display: block;
       padding: 1rem;
-      border-radius: var(--theme-btn-radius, 8px);
+      border-radius: min(var(--theme-border-radius, 10px), 12px);
       background-color: var(--theme-surface-container);
       border: var(--theme-border);
       font-family: var(--theme-font-mono, monospace);
@@ -4174,7 +4174,7 @@
     .studio-card {
       background-color: var(--theme-surface-container);
       border: var(--theme-border-subtle);
-      border-radius: var(--theme-btn-radius, 8px);
+      border-radius: min(var(--theme-border-radius, 12px), 14px);
       padding: 1rem;
       display: flex;
       flex-direction: column;
@@ -4213,7 +4213,7 @@
       gap: 0.4rem;
       background: var(--theme-surface);
       border: var(--theme-border-subtle);
-      border-radius: var(--theme-btn-radius, 6px);
+      border-radius: min(var(--theme-btn-radius, 6px), 10px);
       padding: 0.25rem 0.5rem;
     }
     .color-picker-input-group input[type="color"] {
@@ -4259,7 +4259,7 @@
       font-family: var(--theme-font-mono, monospace);
       font-size: 0.82rem;
       padding: 0.75rem;
-      border-radius: var(--theme-btn-radius, 6px);
+      border-radius: min(var(--theme-btn-radius, 8px), 12px);
       background-color: var(--theme-surface);
       border: var(--theme-border-subtle);
       color: var(--theme-text);
@@ -4329,7 +4329,7 @@
     .download-card {
       background: var(--theme-surface-container);
       border: var(--theme-border-subtle);
-      border-radius: var(--theme-btn-radius, 8px);
+      border-radius: min(var(--theme-border-radius, 12px), 14px);
       padding: 1.1rem;
       display: flex;
       flex-direction: column;
@@ -4530,6 +4530,7 @@
         gap: 0.3rem;
       }
       .header-category-select,
+      .header-layout-select,
       .theme-select,
       .preset-count-badge,
       .header-action-pill.action-star {
@@ -4617,6 +4618,7 @@
   </style>
 
   <!-- Live Injected Custom CSS Sandbox -->
+  <link rel="stylesheet" href="dist/universal-layouts.css">
   <style id="user-custom-css">
     /* Custom CSS injected in real time via UI Modular Studio */
   </style>
@@ -4698,6 +4700,23 @@
       </div>
       <div class="explorer-theme-list" id="explorerThemeList">
         <!-- Rendered dynamically via JS with color swatches & live checkmarks -->
+      </div>
+
+      <!-- Section 1b: Layout Shapes Switcher -->
+      <div class="explorer-section-title" style="margin-top: 1rem;">
+        <span>Page Layout Shapes</span>
+        <span class="explorer-badge" id="explorerActiveLayoutBadge">Classic</span>
+      </div>
+      <div class="explorer-palettes-grid" id="explorerLayoutGrid">
+        <button class="explorer-pal-chip layout-chip active" data-set-layout="classic-stack"><span>Classic Stack</span></button>
+        <button class="explorer-pal-chip layout-chip" data-set-layout="bento-grid"><span>Bento Mosaic</span></button>
+        <button class="explorer-pal-chip layout-chip" data-set-layout="sidebar-shell"><span>Sidebar Pro</span></button>
+        <button class="explorer-pal-chip layout-chip" data-set-layout="top-bar"><span>Top Bar Pill</span></button>
+        <button class="explorer-pal-chip layout-chip" data-set-layout="bottom-bar"><span>Bottom Dock</span></button>
+        <button class="explorer-pal-chip layout-chip" data-set-layout="docs-portal"><span>Docs 3-Col</span></button>
+        <button class="explorer-pal-chip layout-chip" data-set-layout="book-reader"><span>Book Reader</span></button>
+        <button class="explorer-pal-chip layout-chip" data-set-layout="spatial-deck"><span>Spatial Deck</span></button>
+        <button class="explorer-pal-chip layout-chip" data-set-layout="split-timeline" style="grid-column: 1 / -1; justify-content: center;"><span>Split Hero + Timeline</span></button>
       </div>
 
       <!-- Section 2: Famous Color Palettes -->
@@ -4982,6 +5001,19 @@
             </div>
           </div>
         </div>
+
+        <!-- Page Layout Shape Selector -->
+        <select id="layoutSelect" class="header-category-select header-layout-select" aria-label="Select Page Layout Shape" title="Switch Live Page Layout Shape">
+          <option value="classic-stack">Classic</option>
+          <option value="bento-grid">Bento Grid</option>
+          <option value="sidebar-shell">Sidebar Pro</option>
+          <option value="top-bar">Top Bar</option>
+          <option value="bottom-bar">Bottom Dock</option>
+          <option value="docs-portal">Docs 3-Col</option>
+          <option value="book-reader">Book Reader</option>
+          <option value="spatial-deck">Spatial Deck</option>
+          <option value="split-timeline">Split Timeline</option>
+        </select>
       </div>
 
       <!-- Right: UI Studio Toggle & Prominent Outlined Action Buttons -->
@@ -5261,6 +5293,18 @@
       <div id="tab-download" class="studio-tab-panel">
         <div class="download-card">
           <h4>
+            <span class="google-icon material-symbols-outlined" style="color:var(--theme-primary);">link</span>
+            <span>Stylesheet CDN URL (Themes + Layouts)</span>
+          </h4>
+          <p>Paste this single zero-dependency URL into any project's <code>&lt;head&gt;</code>:</p>
+          <div style="display: flex; gap: 0.4rem; margin-top: 0.35rem;">
+            <input id="studioCdnUrlInput" type="text" readonly class="form-input" style="font-family: var(--theme-font-mono, monospace); font-size: 0.74rem; padding: 0.42rem 0.6rem;" value="https://cdn.jsdelivr.net/gh/North-Abyss/ui-themes@main/dist/universal-ui.min.css" aria-label="Universal UI CDN URL">
+            <button id="copyStudioCdnUrlBtn" class="action-btn-sm primary" title="Copy CDN URL">Copy</button>
+          </div>
+        </div>
+
+        <div class="download-card">
+          <h4>
             <span class="google-icon material-symbols-outlined" style="color:var(--theme-primary);">css</span>
             <span>Download Custom Theme CSS</span>
           </h4>
@@ -5299,6 +5343,57 @@
     </div>
   </aside>
 
+  <!-- Book Reader Scroll Progress Bar (Active in book-reader layout) -->
+  <div id="uiReaderProgress" class="ui-reader-progress" aria-hidden="true"></div>
+
+  <!-- Top Bar SaaS Pill Ribbon (Active in top-bar layout) -->
+  <nav id="uiTopbarRibbon" class="ui-topbar-ribbon" aria-label="Top Bar Layout Navigation">
+    <div class="ui-topbar-pills">
+      <a href="#content-hero" class="ui-topbar-pill active">Overview</a>
+      <a href="#content-layouts" class="ui-topbar-pill">Shapes (14)</a>
+      <a href="#content-buttons" class="ui-topbar-pill">Controls</a>
+      <a href="#content-forms" class="ui-topbar-pill">Forms</a>
+      <a href="#content-bento" class="ui-topbar-pill">Bento</a>
+      <a href="#content-tables" class="ui-topbar-pill">Data</a>
+      <a href="#content-cdn" class="ui-topbar-pill">CDN</a>
+    </div>
+    <span class="badge badge-primary">Auto-Themed Top Bar</span>
+  </nav>
+
+  <!-- Left Shell Navigation Rail (Active in sidebar-shell, docs-portal, spatial-deck) -->
+  <aside id="uiShellRail" class="ui-shell-rail" aria-label="Layout Section Navigation">
+    <div class="ui-shell-rail-title">Workspace Navigation</div>
+    <a href="#content-hero" class="ui-shell-rail-link active"><span class="google-icon material-symbols-outlined" style="font-size:16px;">home</span><span>Overview</span></a>
+    <a href="#content-layouts" class="ui-shell-rail-link"><span class="google-icon material-symbols-outlined" style="font-size:16px;">dashboard_customize</span><span>Layout Shapes (14)</span></a>
+    <a href="#content-buttons" class="ui-shell-rail-link"><span class="google-icon material-symbols-outlined" style="font-size:16px;">smart_button</span><span>Buttons &amp; Actions</span></a>
+    <a href="#content-forms" class="ui-shell-rail-link"><span class="google-icon material-symbols-outlined" style="font-size:16px;">tune</span><span>Forms &amp; Inputs</span></a>
+    <a href="#content-bento" class="ui-shell-rail-link"><span class="google-icon material-symbols-outlined" style="font-size:16px;">grid_view</span><span>Bento Metrics</span></a>
+    <a href="#content-dialogs" class="ui-shell-rail-link"><span class="google-icon material-symbols-outlined" style="font-size:16px;">layers</span><span>Dialogs &amp; Profile</span></a>
+    <a href="#content-tables" class="ui-shell-rail-link"><span class="google-icon material-symbols-outlined" style="font-size:16px;">table_chart</span><span>Tables &amp; Details</span></a>
+    <a href="#content-cdn" class="ui-shell-rail-link"><span class="google-icon material-symbols-outlined" style="font-size:16px;">rocket_launch</span><span>CDN &amp; Sync</span></a>
+  </aside>
+
+  <!-- Right Docs Outline Rail (Active in docs-portal) -->
+  <aside id="uiDocsToc" class="ui-docs-toc" aria-label="On This Page">
+    <div class="ui-shell-rail-title">On This Page</div>
+    <a href="#content-layouts" class="ui-shell-rail-link">14 Layout Shapes</a>
+    <a href="#content-buttons" class="ui-shell-rail-link">Interactive Controls</a>
+    <a href="#content-forms" class="ui-shell-rail-link">Form Components</a>
+    <a href="#content-bento" class="ui-shell-rail-link">Bento Architecture</a>
+    <a href="#content-tables" class="ui-shell-rail-link">Data Tables</a>
+    <a href="#content-cdn" class="ui-shell-rail-link">Quick Start CDN</a>
+  </aside>
+
+  <!-- Floating Bottom Dock (Active in bottom-bar & spatial-deck) -->
+  <nav id="uiBottomDock" class="ui-bottom-dock" aria-label="Floating Bottom Dock">
+    <a href="#content-hero" class="ui-dock-item active"><span class="google-icon material-symbols-outlined" style="font-size:18px;">home</span><span class="dock-lbl">Home</span></a>
+    <a href="#content-layouts" class="ui-dock-item"><span class="google-icon material-symbols-outlined" style="font-size:18px;">view_quilt</span><span class="dock-lbl">Shapes</span></a>
+    <a href="#content-buttons" class="ui-dock-item"><span class="google-icon material-symbols-outlined" style="font-size:18px;">touch_app</span><span class="dock-lbl">Controls</span></a>
+    <a href="#content-forms" class="ui-dock-item"><span class="google-icon material-symbols-outlined" style="font-size:18px;">edit_square</span><span class="dock-lbl">Forms</span></a>
+    <a href="#content-cdn" class="ui-dock-item"><span class="google-icon material-symbols-outlined" style="font-size:18px;">rocket_launch</span><span class="dock-lbl">CDN</span></a>
+    <button type="button" class="ui-dock-item" onclick="document.getElementById('btnSurpriseTheme')?.click()" title="Surprise Theme"><span class="google-icon material-symbols-outlined" style="font-size:18px;">shuffle</span><span class="dock-lbl">Random</span></button>
+  </nav>
+
   <!-- Main Container Kitchen Sink -->
   <main class="container">
     
@@ -5313,6 +5408,77 @@
       <div class="component-content" id="content-hero">
         <h1 id="themeTitleDisplay">Google Material 3</h1>
         <p id="themeDescDisplay">A live interactive kitchen sink demonstrating buttons, form inputs, typography, and card containers styled purely through CSS custom property design tokens.</p>
+      </div>
+    </section>
+
+    <!-- Layout Shapes & App Blueprints Studio -->
+    <section class="section-card" data-section-id="layouts" id="layoutsPlayground">
+      <div class="section-header">
+        <div style="display: flex; align-items: center; gap: 0.5rem;">
+          <span class="google-icon material-symbols-outlined" style="color:var(--theme-primary);">view_quilt</span>
+          <h2>Layout Shapes &amp; App Blueprints (14 Responsive Templates)</h2>
+        </div>
+        <div class="section-actions">
+          <div class="explorer-mode-tabs" role="group" aria-label="Device Viewport Preview">
+            <button type="button" class="explorer-mode-tab active" data-device-frame="desktop">Desktop</button>
+            <button type="button" class="explorer-mode-tab" data-device-frame="tablet">Tablet</button>
+            <button type="button" class="explorer-mode-tab" data-device-frame="mobile">Mobile</button>
+          </div>
+          <span class="badge badge-primary">Auto-Themed</span>
+        </div>
+      </div>
+
+      <div class="component-content" id="content-layouts" style="display: flex; flex-direction: column; gap: 1rem;">
+        <!-- Shape Selector Chips -->
+        <div id="blueprintTabRow" style="display: flex; flex-wrap: wrap; gap: 0.45rem;">
+          <button type="button" class="snippet-chip active" data-blueprint="google-search">Google Search</button>
+          <button type="button" class="snippet-chip" data-blueprint="social-stream">Social Media Feed</button>
+          <button type="button" class="snippet-chip" data-blueprint="ai-chat">AI Chat Hub</button>
+          <button type="button" class="snippet-chip" data-blueprint="book-reader">Book Reader</button>
+          <button type="button" class="snippet-chip" data-blueprint="sidebar-shell">Sidebar Pro</button>
+          <button type="button" class="snippet-chip" data-blueprint="top-bar">Top Bar SaaS</button>
+          <button type="button" class="snippet-chip" data-blueprint="bottom-bar">Bottom Dock</button>
+          <button type="button" class="snippet-chip" data-blueprint="bento-grid">Bento Mosaic</button>
+          <button type="button" class="snippet-chip" data-blueprint="spatial-deck">Spatial Deck</button>
+          <button type="button" class="snippet-chip" data-blueprint="split-timeline">Split Timeline</button>
+          <button type="button" class="snippet-chip" data-blueprint="docs-portal">Docs 3-Col</button>
+          <button type="button" class="snippet-chip" data-blueprint="split-pane">Split-Pane Inbox</button>
+          <button type="button" class="snippet-chip" data-blueprint="kanban-board">Kanban Board</button>
+          <button type="button" class="snippet-chip" data-blueprint="classic-stack">Classic Stack</button>
+        </div>
+
+        <!-- Stylesheet URL Input + Dispensable Actions -->
+        <div class="ui-panel-subtle" style="padding: 0.75rem 0.9rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem;">
+          <span style="font-size: 0.78rem; font-weight: 700; color: var(--theme-text-muted); white-space: nowrap;">Stylesheet URL:</span>
+          <input id="layoutCdnUrlInput" type="text" readonly class="form-input" style="flex: 1 1 260px; font-family: var(--theme-font-mono, monospace); font-size: 0.76rem; padding: 0.42rem 0.65rem;" value="https://cdn.jsdelivr.net/gh/North-Abyss/ui-themes@main/dist/universal-ui.min.css" aria-label="Universal UI Stylesheet URL">
+          <div style="display: flex; flex-wrap: wrap; gap: 0.4rem;">
+            <button type="button" id="btnCopyLayoutUrl" class="action-btn-sm" title="Copy CSS URL">
+              <span class="google-icon material-symbols-outlined" style="font-size: 15px;">link</span>
+              <span>Copy URL</span>
+            </button>
+            <button type="button" id="btnApplyShellShape" class="action-btn-sm" title="Apply this shape to the live page">
+              <span class="google-icon material-symbols-outlined" style="font-size: 15px;">web</span>
+              <span>Apply Live</span>
+            </button>
+            <button type="button" id="btnCopyBlueprintHtml" class="action-btn-sm" title="Copy semantic HTML markup">
+              <span class="google-icon material-symbols-outlined" style="font-size: 15px;">content_copy</span>
+              <span>Copy HTML</span>
+            </button>
+            <button type="button" id="btnDownloadStarter" class="action-btn-sm primary" title="Download standalone auto-themed starter HTML">
+              <span class="google-icon material-symbols-outlined" style="font-size: 15px;">download</span>
+              <span>Download Starter</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Responsive Device Frame Viewport -->
+        <div style="display: flex; justify-content: center; background: var(--theme-bg-subtle, rgba(127,127,127,0.06)); border: var(--theme-border-subtle); border-radius: min(var(--theme-border-radius, 12px), 16px); padding: 1rem; overflow-x: auto;">
+          <div id="layoutDeviceFrame" style="width: 100%; transition: max-width 0.3s cubic-bezier(0.16, 1, 0.3, 1);">
+            <div id="layoutBlueprintStage" class="ui-app-frame">
+              <!-- Populated dynamically with auto-themed semantic blueprint -->
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -5902,7 +6068,7 @@
       </div>
 
       <div class="component-content" id="content-sandbox">
-        <div style="text-align: center; padding: 1.5rem; background: var(--theme-surface-container); border-radius: var(--theme-btn-radius, 8px);">
+        <div style="text-align: center; padding: 1.5rem; background: var(--theme-surface-container); border-radius: min(var(--theme-border-radius, 12px), 16px);">
           <h3 style="font-size: 1.15rem; margin-bottom: 0.5rem; color: var(--theme-primary);">Your Custom Component Appears Here</h3>
           <p style="font-size: 0.88rem; color: var(--theme-text-muted); max-width: 500px; margin: 0 auto 1rem;">Use the UI Modular Studio to edit this live sandbox or any component on the page in real time!</p>
           <button class="btn btn-primary" onclick="openStudioToSection('sandbox')">
@@ -6582,6 +6748,7 @@
       if (liveCssEditor) liveCssEditor.value = '';
 
       // 4. Reset explorer search, mode tabs, and category filters
+      if (typeof applyLayout === 'function') applyLayout('classic-stack', false);
       if (typeof syncCategoryFilter === 'function') syncCategoryFilter('all');
       if (explorerSearchInput) {
         explorerSearchInput.value = '';
@@ -7516,6 +7683,402 @@
     }
     readActiveThemeValuesToSidebar();
     syncHtmlEditorToSelectedComponent();
+
+    // =========================================================================
+    // Universal Layout Shapes Engine & App Blueprints Studio (14 Shapes)
+    // =========================================================================
+    const LAYOUT_META = {
+      'classic-stack': { label: 'Classic', shell: true, title: 'Classic Editorial Stack' },
+      'bento-grid': { label: 'Bento', shell: true, title: 'Bento Modular Grid' },
+      'sidebar-shell': { label: 'Sidebar', shell: true, title: 'Sidebar Pro Workspace' },
+      'top-bar': { label: 'Top Bar', shell: true, title: 'Top Bar SaaS Pill Shell' },
+      'bottom-bar': { label: 'Bottom Dock', shell: true, title: 'Floating Bottom Dock' },
+      'docs-portal': { label: 'Docs 3-Col', shell: true, title: '3-Column Docs Portal' },
+      'book-reader': { label: 'Book Reader', shell: true, title: 'Distraction-Free Book Reader' },
+      'spatial-deck': { label: 'Spatial', shell: true, title: 'Spatial visionOS Deck' },
+      'split-timeline': { label: 'Timeline', shell: true, title: 'Split Hero + Timeline' },
+      'google-search': { label: 'Search', shell: false, title: 'Google Search & Knowledge Hub' },
+      'social-stream': { label: 'Social', shell: false, title: 'Social Media 3-Col Feed' },
+      'ai-chat': { label: 'AI Chat', shell: false, title: 'Futuristic AI Chat Hub' },
+      'split-pane': { label: 'Split Inbox', shell: false, title: 'Master-Detail Split Pane' },
+      'kanban-board': { label: 'Kanban', shell: false, title: 'Kanban Workflow Board' }
+    };
+
+    const LAYOUT_BLUEPRINTS = {
+      'google-search': `<div class="ui-tpl-google">
+  <header class="ui-tpl-google-header">
+    <strong style="font-size:1.05rem;letter-spacing:-0.02em;">Search<span style="color:var(--theme-primary);">UI</span></strong>
+    <div class="ui-tpl-google-bar">
+      <span class="google-icon material-symbols-outlined" style="font-size:18px;color:var(--theme-text-muted);">search</span>
+      <input type="text" value="zero dependency css design system" aria-label="Search query">
+      <span class="ui-pill-badge">/</span>
+    </div>
+    <button class="btn btn-primary" style="padding:0.42rem 0.95rem;font-size:0.8rem;">Search</button>
+  </header>
+  <div class="ui-tpl-google-body">
+    <div>
+      <div class="ui-tpl-serp-item">
+        <div class="ui-tpl-serp-url">https://north-abyss.github.io/ui-themes/</div>
+        <div class="ui-tpl-serp-title">Universal UI Themes — 34 Presets &amp; 14 Layouts</div>
+        <p style="font-size:0.84rem;color:var(--theme-text-muted);">Zero-dependency Vanilla CSS design tokens, morphologies, and responsive layout shapes.</p>
+      </div>
+      <div class="ui-tpl-serp-item">
+        <div class="ui-tpl-serp-url">https://north-abyss.github.io/ui-themes/docs</div>
+        <div class="ui-tpl-serp-title">Themes &amp; Color Palettes Reference</div>
+        <p style="font-size:0.84rem;color:var(--theme-text-muted);">11 famous web palettes including Linear, Stripe, Vercel, Supabase, and Resurrect-64.</p>
+      </div>
+      <div class="ui-tpl-serp-item" style="border-bottom:none;">
+        <div class="ui-tpl-serp-url">https://github.com/North-Abyss/ui-themes</div>
+        <div class="ui-tpl-serp-title">Public UI Template of PT · MIT Open Source</div>
+        <p style="font-size:0.84rem;color:var(--theme-text-muted);">1-line CDN integration and standalone starter downloads for instant project scaffolding.</p>
+      </div>
+    </div>
+    <aside class="ui-tpl-knowledge-card">
+      <span class="ui-pill-badge" style="margin-bottom:0.5rem;">Knowledge Panel</span>
+      <h4 style="margin:0 0 0.35rem;font-size:1.05rem;">Universal UI Engine</h4>
+      <p style="font-size:0.82rem;color:var(--theme-text-muted);margin-bottom:0.75rem;">Auto-themed CSS architecture pairing 34 visual presets with 14 responsive page shapes.</p>
+      <div class="ui-panel-subtle" style="padding:0.6rem 0.75rem;font-size:0.78rem;display:flex;flex-direction:column;gap:0.25rem;">
+        <div><strong>Runtime:</strong> 0 KB JS required</div>
+        <div><strong>Bundle:</strong> universal-ui.min.css</div>
+        <div><strong>License:</strong> MIT Open Source</div>
+      </div>
+    </aside>
+  </div>
+</div>`,
+
+      'social-stream': `<div class="ui-tpl-social">
+  <aside class="ui-tpl-social-nav">
+    <strong style="padding:0.4rem 0.6rem;font-size:0.95rem;">@Tribune</strong>
+    <a href="javascript:void(0)" class="ui-shell-rail-link active"><span class="google-icon material-symbols-outlined" style="font-size:16px;">home</span><span>For You</span></a>
+    <a href="javascript:void(0)" class="ui-shell-rail-link"><span class="google-icon material-symbols-outlined" style="font-size:16px;">explore</span><span>Explore</span></a>
+    <a href="javascript:void(0)" class="ui-shell-rail-link"><span class="google-icon material-symbols-outlined" style="font-size:16px;">notifications</span><span>Activity</span></a>
+    <a href="javascript:void(0)" class="ui-shell-rail-link"><span class="google-icon material-symbols-outlined" style="font-size:16px;">bookmark</span><span>Saved</span></a>
+    <button class="btn btn-primary" style="margin-top:auto;padding:0.45rem;font-size:0.8rem;">+ New Post</button>
+  </aside>
+  <main class="ui-tpl-social-feed">
+    <div class="ui-tpl-post-card" style="display:flex;gap:0.65rem;align-items:center;">
+      <input type="text" class="form-input" placeholder="Share a design update..." style="flex:1;">
+      <button class="btn btn-primary" style="padding:0.42rem 0.9rem;font-size:0.8rem;">Post</button>
+    </div>
+    <article class="ui-tpl-post-card">
+      <div style="display:flex;justify-content:space-between;margin-bottom:0.35rem;">
+        <strong>@North-Abyss</strong><span style="font-size:0.74rem;color:var(--theme-text-muted);">2m</span>
+      </div>
+      <p style="font-size:0.86rem;margin-bottom:0.65rem;">Just shipped 14 responsive layout shapes that inherit all 34 themes automatically via CSS variables.</p>
+      <div style="display:flex;gap:0.75rem;font-size:0.76rem;color:var(--theme-text-muted);">
+        <span>♥ 128</span><span>💬 24</span><span>↻ 19</span>
+      </div>
+    </article>
+    <article class="ui-tpl-post-card">
+      <div style="display:flex;justify-content:space-between;margin-bottom:0.35rem;">
+        <strong>Design Systems Bot</strong><span style="font-size:0.74rem;color:var(--theme-text-muted);">18m</span>
+      </div>
+      <p style="font-size:0.86rem;">Switch between Material 3, Glassmorphism, Neo-Brutalism, and Tokyo Night on this exact feed!</p>
+    </article>
+  </main>
+  <aside class="ui-tpl-social-aside">
+    <strong style="font-size:0.84rem;">Trending Topics</strong>
+    <div class="ui-panel-subtle" style="padding:0.6rem;font-size:0.78rem;">#BentoGrid · 4.2k posts</div>
+    <div class="ui-panel-subtle" style="padding:0.6rem;font-size:0.78rem;">#PureCSS · 2.8k posts</div>
+    <div class="ui-panel-subtle" style="padding:0.6rem;font-size:0.78rem;">#SpatialUI · 1.9k posts</div>
+  </aside>
+</div>`,
+
+      'ai-chat': `<div class="ui-tpl-aichat">
+  <aside class="ui-tpl-aichat-side">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.4rem;">
+      <strong style="font-size:0.9rem;">Prompt Studio</strong>
+      <span class="ui-pill-badge">v2.0</span>
+    </div>
+    <input type="text" class="form-input" placeholder="Search threads (/)" style="padding:0.36rem 0.6rem;font-size:0.78rem;">
+    <div class="ui-shell-rail-title" style="margin-top:0.5rem;">Recent</div>
+    <a href="javascript:void(0)" class="ui-shell-rail-link active">Bento Layout Tokens</a>
+    <a href="javascript:void(0)" class="ui-shell-rail-link">Spatial Glass Specular</a>
+    <a href="javascript:void(0)" class="ui-shell-rail-link">Accessible Dark Contrast</a>
+  </aside>
+  <main class="ui-tpl-aichat-main">
+    <div class="ui-pill-badge">Auto-Themed AI Workspace</div>
+    <h3 style="font-size:1.35rem;margin:0;text-align:center;">What are we building today?</h3>
+    <div class="ui-tpl-aichat-box">
+      <textarea class="form-input" rows="2" style="border:none;background:transparent;resize:none;padding:0;" placeholder="Ask anything or paste a layout prompt..."></textarea>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+        <div style="display:flex;gap:0.35rem;">
+          <span class="ui-pill-badge">Deep Search</span>
+          <span class="ui-pill-badge">Think</span>
+        </div>
+        <button class="btn btn-primary" style="padding:0.38rem 0.9rem;font-size:0.8rem;">Generate</button>
+      </div>
+    </div>
+  </main>
+</div>`,
+
+      'book-reader': `<div class="ui-tpl-reader">
+  <aside class="ui-tpl-reader-toc">
+    <strong style="font-size:0.86rem;margin-bottom:0.35rem;">Chapters</strong>
+    <a href="javascript:void(0)" class="ui-shell-rail-link">01. Typography Grid</a>
+    <a href="javascript:void(0)" class="ui-shell-rail-link active">02. Surface Physics</a>
+    <a href="javascript:void(0)" class="ui-shell-rail-link">03. Token Hierarchy</a>
+    <a href="javascript:void(0)" class="ui-shell-rail-link">04. Motion &amp; Depth</a>
+  </aside>
+  <article class="ui-tpl-reader-page">
+    <div class="ui-tpl-reader-prose">
+      <div style="font-size:0.74rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--theme-text-muted);margin-bottom:0.4rem;">Chapter II · Reading Focus</div>
+      <h3 style="font-size:1.45rem;margin:0 0 0.85rem;">On Surface Physics &amp; Quiet Contrast</h3>
+      <p style="margin-bottom:0.85rem;">Great reading interfaces disappear behind the prose. By constraining line measure to 58–68 characters and deriving paper warmth or OLED contrast from semantic tokens, readers stay immersed across long chapters.</p>
+      <p style="color:var(--theme-text-muted);">Try switching to <strong>E-Ink</strong>, <strong>Papercraft</strong>, or <strong>Tokyo Night</strong> in the header to experience this book layout across light and dark aesthetics.</p>
+      <div style="display:flex;justify-content:space-between;margin-top:1.5rem;padding-top:0.85rem;border-top:var(--theme-border-subtle);font-size:0.8rem;">
+        <span>← Chapter I</span><span>Page 14 of 42</span><span>Chapter III →</span>
+      </div>
+    </div>
+  </article>
+</div>`,
+
+      'sidebar-shell': `<div style="display:grid;grid-template-columns:200px minmax(0,1fr);min-height:440px;">
+  <aside style="background:var(--theme-surface);border-right:var(--theme-border-subtle);padding:0.9rem;display:flex;flex-direction:column;gap:0.3rem;">
+    <strong style="padding:0.35rem 0.5rem;">SaaS Pro</strong>
+    <a href="javascript:void(0)" class="ui-shell-rail-link active">Dashboard</a>
+    <a href="javascript:void(0)" class="ui-shell-rail-link">Analytics</a>
+    <a href="javascript:void(0)" class="ui-shell-rail-link">Customers</a>
+    <a href="javascript:void(0)" class="ui-shell-rail-link">Settings</a>
+  </aside>
+  <main style="padding:1.1rem;display:flex;flex-direction:column;gap:0.9rem;">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <strong style="font-size:1rem;">Overview</strong>
+      <button class="btn btn-primary" style="padding:0.35rem 0.8rem;font-size:0.78rem;">+ Export</button>
+    </div>
+    <div class="ui-auto-grid">
+      <div class="ui-surface-card" style="padding:0.9rem;"><div style="font-size:0.75rem;color:var(--theme-text-muted);">MRR</div><strong style="font-size:1.35rem;">$48.2k</strong></div>
+      <div class="ui-surface-card" style="padding:0.9rem;"><div style="font-size:0.75rem;color:var(--theme-text-muted);">Active Users</div><strong style="font-size:1.35rem;">12,480</strong></div>
+      <div class="ui-surface-card" style="padding:0.9rem;"><div style="font-size:0.75rem;color:var(--theme-text-muted);">Uptime</div><strong style="font-size:1.35rem;">99.98%</strong></div>
+    </div>
+  </main>
+</div>`,
+
+      'top-bar': `<div style="display:flex;flex-direction:column;min-height:440px;">
+  <header style="display:flex;justify-content:space-between;align-items:center;padding:0.75rem 1.1rem;background:var(--theme-surface);border-bottom:var(--theme-border-subtle);gap:0.65rem;flex-wrap:wrap;">
+    <strong>Zentra</strong>
+    <div class="ui-topbar-pills"><span class="ui-topbar-pill active">Overview</span><span class="ui-topbar-pill">Payments</span><span class="ui-topbar-pill">Customers</span></div>
+    <button class="btn btn-primary" style="padding:0.35rem 0.8rem;font-size:0.76rem;">Upgrade</button>
+  </header>
+  <main style="padding:1.1rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0.85rem;">
+    <div class="ui-surface-card" style="padding:1rem;grid-column:span 2;"><strong>Revenue Velocity</strong><p style="font-size:0.8rem;color:var(--theme-text-muted);margin-top:0.3rem;">Asymmetric top-bar + bento KPI grid.</p></div>
+    <div class="ui-surface-card" style="padding:1rem;"><strong>Retention</strong><div style="font-size:1.3rem;font-weight:800;margin-top:0.25rem;">94.2%</div></div>
+  </main>
+</div>`,
+
+      'bottom-bar': `<div style="position:relative;min-height:440px;padding:1.25rem;display:flex;flex-direction:column;justify-content:space-between;">
+  <div>
+    <span class="ui-pill-badge">Ergonomic Spatial App</span>
+    <h3 style="margin:0.6rem 0 0.35rem;">Edge-to-Edge Canvas + Floating Dock</h3>
+    <p style="font-size:0.84rem;color:var(--theme-text-muted);max-width:52ch;">Removes top-bar clutter by anchoring primary navigation inside an auto-themed translucent bottom pill dock.</p>
+  </div>
+  <div style="align-self:center;display:inline-flex;gap:0.35rem;padding:0.45rem 0.65rem;background:var(--theme-surface);border:var(--theme-border);border-radius:var(--theme-btn-radius,9999px);box-shadow:var(--theme-shadow-hover);">
+    <span class="ui-dock-item active">Home</span><span class="ui-dock-item">Explore</span><span class="ui-dock-item">Studio</span><span class="ui-dock-item">Profile</span>
+  </div>
+</div>`,
+
+      'bento-grid': `<div style="padding:1.1rem;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0.85rem;min-height:440px;">
+  <div class="ui-surface-card" style="padding:1rem;grid-column:span 2;"><strong>Featured Module</strong><p style="font-size:0.8rem;color:var(--theme-text-muted);margin-top:0.35rem;">Multi-column bento showcase tile.</p></div>
+  <div class="ui-surface-card" style="padding:1rem;"><strong>KPI</strong><div style="font-size:1.5rem;font-weight:800;color:var(--theme-primary);">34+</div></div>
+  <div class="ui-surface-card" style="padding:1rem;"><strong>Zero JS</strong><p style="font-size:0.78rem;color:var(--theme-text-muted);">Pure CSS Grid.</p></div>
+  <div class="ui-surface-card" style="padding:1rem;grid-column:span 2;"><strong>Container-Query Ready</strong><p style="font-size:0.8rem;color:var(--theme-text-muted);margin-top:0.3rem;">Automatically reflows from 3 columns to 1 column on narrow screens.</p></div>
+</div>`,
+
+      'spatial-deck': `<div style="padding:1.25rem;display:grid;grid-template-columns:64px minmax(0,1fr);gap:1rem;min-height:440px;align-items:center;">
+  <div class="ui-surface-card" style="padding:0.6rem 0.35rem;display:flex;flex-direction:column;align-items:center;gap:0.65rem;border-radius:9999px;">
+    <span class="google-icon material-symbols-outlined" style="color:var(--theme-primary);">home</span>
+    <span class="google-icon material-symbols-outlined">view_in_ar</span>
+    <span class="google-icon material-symbols-outlined">music_note</span>
+    <span class="google-icon material-symbols-outlined">settings</span>
+  </div>
+  <div class="ui-surface-card" style="padding:1.5rem;border-radius:22px;box-shadow:var(--theme-shadow-hover);">
+    <span class="ui-pill-badge">visionOS Spatial Stage</span>
+    <h3 style="margin:0.65rem 0 0.4rem;">Layered Glass &amp; Specular Depth</h3>
+    <p style="font-size:0.84rem;color:var(--theme-text-muted);">Floating left orb rail + elevated center window + bottom spatial control capsule.</p>
+  </div>
+</div>`,
+
+      'split-timeline': `<div style="display:grid;grid-template-columns:220px minmax(0,1fr);gap:1.25rem;padding:1.25rem;min-height:440px;">
+  <div class="ui-panel-subtle" style="padding:1rem;height:fit-content;">
+    <strong>Sticky Hero</strong>
+    <p style="font-size:0.78rem;color:var(--theme-text-muted);margin-top:0.35rem;">Fixed left showcase summary paired with a scrolling timeline.</p>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:0.75rem;">
+    <div class="ui-surface-card" style="padding:0.85rem;"><strong>v1.0.0 · Layout Engine</strong><div style="font-size:0.76rem;color:var(--theme-text-muted);">14 responsive shapes added.</div></div>
+    <div class="ui-surface-card" style="padding:0.85rem;"><strong>v0.9.0 · 34 Theme Presets</strong><div style="font-size:0.76rem;color:var(--theme-text-muted);">Morphisms + Dev themes.</div></div>
+    <div class="ui-surface-card" style="padding:0.85rem;"><strong>v0.8.0 · 11 Web Palettes</strong><div style="font-size:0.76rem;color:var(--theme-text-muted);">Linear, Stripe, Resurrect-64.</div></div>
+  </div>
+</div>`,
+
+      'docs-portal': `<div style="display:grid;grid-template-columns:165px minmax(0,1fr) 150px;min-height:440px;">
+  <aside style="background:var(--theme-surface);border-right:var(--theme-border-subtle);padding:0.85rem;font-size:0.78rem;display:flex;flex-direction:column;gap:0.3rem;">
+    <strong>Guide</strong><span class="ui-shell-rail-link active">Quick Start</span><span class="ui-shell-rail-link">Tokens</span><span class="ui-shell-rail-link">Layouts</span>
+  </aside>
+  <main style="padding:1.15rem;">
+    <h3 style="margin:0 0 0.45rem;">Documentation Portal</h3>
+    <p style="font-size:0.82rem;color:var(--theme-text-muted);">3-column technical docs with left tree navigation and sticky right outline.</p>
+  </main>
+  <aside style="border-left:var(--theme-border-subtle);padding:0.85rem;font-size:0.74rem;color:var(--theme-text-muted);">
+    <strong>On this page</strong><div style="margin-top:0.4rem;">Installation</div><div>CDN Link</div><div>Themes</div>
+  </aside>
+</div>`,
+
+      'split-pane': `<div class="ui-tpl-split">
+  <div class="ui-tpl-split-list">
+    <div class="ui-tpl-split-item active"><strong style="font-size:0.82rem;">Design Review</strong><div style="font-size:0.74rem;color:var(--theme-text-muted);">14 shapes ready for QA</div></div>
+    <div class="ui-tpl-split-item"><strong style="font-size:0.82rem;">Release v1.0.0</strong><div style="font-size:0.74rem;color:var(--theme-text-muted);">universal-ui.min.css built</div></div>
+    <div class="ui-tpl-split-item"><strong style="font-size:0.82rem;">Palette Swapper</strong><div style="font-size:0.74rem;color:var(--theme-text-muted);">Resurrect-64 verified</div></div>
+  </div>
+  <div class="ui-tpl-split-detail">
+    <div>
+      <h4 style="margin:0 0 0.4rem;">Design Review · Layout Engine</h4>
+      <p style="font-size:0.84rem;color:var(--theme-text-muted);">Master-detail split pane keeps thread lists and active message/editor views side-by-side on desktop, stacking cleanly on mobile.</p>
+    </div>
+    <div style="display:flex;gap:0.5rem;">
+      <input type="text" class="form-input" placeholder="Reply..." style="flex:1;">
+      <button class="btn btn-primary" style="padding:0.4rem 0.9rem;font-size:0.8rem;">Send</button>
+    </div>
+  </div>
+</div>`,
+
+      'kanban-board': `<div class="ui-tpl-kanban">
+  <div class="ui-tpl-kanban-col">
+    <strong style="font-size:0.8rem;">Backlog (2)</strong>
+    <div class="ui-tpl-kanban-card"><strong style="font-size:0.82rem;">Motion Presets</strong><div style="font-size:0.72rem;color:var(--theme-text-muted);">Spring transitions</div></div>
+    <div class="ui-tpl-kanban-card"><strong style="font-size:0.82rem;">RTL Support</strong><div style="font-size:0.72rem;color:var(--theme-text-muted);">Logical properties</div></div>
+  </div>
+  <div class="ui-tpl-kanban-col">
+    <strong style="font-size:0.8rem;">In Progress (1)</strong>
+    <div class="ui-tpl-kanban-card"><strong style="font-size:0.82rem;">14 Layout Shapes</strong><div style="font-size:0.72rem;color:var(--theme-primary);">Auto-themed CSS</div></div>
+  </div>
+  <div class="ui-tpl-kanban-col">
+    <strong style="font-size:0.8rem;">Shipped (1)</strong>
+    <div class="ui-tpl-kanban-card"><strong style="font-size:0.82rem;">34 Theme Presets</strong><div style="font-size:0.72rem;color:var(--theme-text-muted);">Pure Vanilla CSS</div></div>
+  </div>
+</div>`,
+
+      'classic-stack': `<div style="padding:1.25rem;max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:0.85rem;">
+  <div class="ui-surface-card" style="padding:1rem;"><strong>Hero Section</strong><p style="font-size:0.8rem;color:var(--theme-text-muted);">Centered vertical reading flow.</p></div>
+  <div class="ui-surface-card" style="padding:1rem;"><strong>Controls &amp; Forms</strong><p style="font-size:0.8rem;color:var(--theme-text-muted);">Clean 1040px stacked rhythm.</p></div>
+</div>`
+    };
+
+    const layoutSelectEl = document.getElementById('layoutSelect');
+    const layoutBlueprintStage = document.getElementById('layoutBlueprintStage');
+    const layoutDeviceFrame = document.getElementById('layoutDeviceFrame');
+    let activeBlueprintId = 'google-search';
+
+    function applyLayout(layoutKey, toastIt = true) {
+      if (!LAYOUT_META[layoutKey]) layoutKey = 'classic-stack';
+      const shellKey = LAYOUT_META[layoutKey].shell ? layoutKey : 'classic-stack';
+      document.documentElement.setAttribute('data-layout', shellKey);
+      localStorage.setItem('pt-selected-layout', shellKey);
+      if (layoutSelectEl && LAYOUT_META[shellKey]) layoutSelectEl.value = shellKey;
+      const badge = document.getElementById('explorerActiveLayoutBadge');
+      if (badge) badge.textContent = LAYOUT_META[shellKey].label;
+      document.querySelectorAll('.layout-chip').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-set-layout') === shellKey);
+      });
+      if (toastIt) showToast(`Page Shape: ${LAYOUT_META[shellKey].title}`, 'view_quilt');
+    }
+
+    function renderBlueprint(blueprintId) {
+      activeBlueprintId = blueprintId;
+      if (layoutBlueprintStage && LAYOUT_BLUEPRINTS[blueprintId]) {
+        layoutBlueprintStage.innerHTML = LAYOUT_BLUEPRINTS[blueprintId];
+      }
+      document.querySelectorAll('#blueprintTabRow .snippet-chip').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-blueprint') === blueprintId);
+      });
+    }
+
+    if (layoutSelectEl) {
+      layoutSelectEl.addEventListener('change', (e) => applyLayout(e.target.value, true));
+    }
+    document.querySelectorAll('.layout-chip[data-set-layout]').forEach(btn => {
+      btn.addEventListener('click', () => applyLayout(btn.getAttribute('data-set-layout'), true));
+    });
+    document.querySelectorAll('#blueprintTabRow .snippet-chip[data-blueprint]').forEach(btn => {
+      btn.addEventListener('click', () => renderBlueprint(btn.getAttribute('data-blueprint')));
+    });
+
+    // Device Frame Switcher (Desktop / Tablet / Mobile)
+    document.querySelectorAll('[data-device-frame]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const mode = btn.getAttribute('data-device-frame');
+        document.querySelectorAll('[data-device-frame]').forEach(b => b.classList.toggle('active', b === btn));
+        if (!layoutDeviceFrame || !layoutBlueprintStage) return;
+        layoutBlueprintStage.classList.remove('ui-device-tablet', 'ui-device-mobile');
+        if (mode === 'tablet') {
+          layoutDeviceFrame.style.maxWidth = '768px';
+          layoutBlueprintStage.classList.add('ui-device-tablet');
+        } else if (mode === 'mobile') {
+          layoutDeviceFrame.style.maxWidth = '375px';
+          layoutBlueprintStage.classList.add('ui-device-mobile');
+        } else {
+          layoutDeviceFrame.style.maxWidth = '100%';
+        }
+      });
+    });
+
+    // Stylesheet URL Copy & Standalone Starter Download
+    function copyInputValue(inputId, msg) {
+      const el = document.getElementById(inputId);
+      if (!el) return;
+      navigator.clipboard?.writeText(el.value);
+      showToast(msg, 'link');
+    }
+    document.getElementById('copyStudioCdnUrlBtn')?.addEventListener('click', () => copyInputValue('studioCdnUrlInput', 'Copied Universal UI CDN URL!'));
+    document.getElementById('btnCopyLayoutUrl')?.addEventListener('click', () => copyInputValue('layoutCdnUrlInput', 'Copied Universal UI CDN URL!'));
+
+    document.getElementById('btnApplyShellShape')?.addEventListener('click', () => {
+      if (LAYOUT_META[activeBlueprintId]?.shell) {
+        applyLayout(activeBlueprintId, true);
+      } else {
+        applyLayout('sidebar-shell', true);
+        showToast(`${LAYOUT_META[activeBlueprintId].title} works best with Sidebar Pro shell!`, 'info');
+      }
+    });
+
+    document.getElementById('btnCopyBlueprintHtml')?.addEventListener('click', () => {
+      const html = LAYOUT_BLUEPRINTS[activeBlueprintId] || '';
+      navigator.clipboard?.writeText(html);
+      showToast(`Copied ${activeBlueprintId} HTML!`, 'content_copy');
+    });
+
+    document.getElementById('btnDownloadStarter')?.addEventListener('click', () => {
+      const theme = htmlElem.getAttribute('data-theme') || 'material3';
+      const layoutMarkup = LAYOUT_BLUEPRINTS[activeBlueprintId] || '';
+      const starterDoc = `<!DOCTYPE html>
+<html lang="en" data-theme="${theme}" data-layout="${LAYOUT_META[activeBlueprintId]?.shell ? activeBlueprintId : 'classic-stack'}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${LAYOUT_META[activeBlueprintId]?.title || 'Universal UI Starter'}</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/North-Abyss/ui-themes@main/dist/universal-ui.min.css">
+  <style>
+    body { margin: 0; background: var(--theme-bg); color: var(--theme-text); font-family: var(--theme-font, system-ui, sans-serif); }
+  </style>
+</head>
+<body>
+${layoutMarkup}
+</body>
+</html>`;
+      triggerDownload(`${activeBlueprintId}-starter.html`, starterDoc, 'text/html');
+    });
+
+    // Book Reader Scroll Progress Indicator
+    window.addEventListener('scroll', () => {
+      const bar = document.getElementById('uiReaderProgress');
+      if (!bar || document.documentElement.getAttribute('data-layout') !== 'book-reader') return;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.width = max > 0 ? `${Math.min(100, (window.scrollY / max) * 100)}%` : '0%';
+    }, { passive: true });
+
+    // Initialize saved layout (defaults to classic-stack) & blueprint preview
+    applyLayout(localStorage.getItem('pt-selected-layout') || 'classic-stack', false);
+    renderBlueprint('google-search');
   </script>
 
 </body>

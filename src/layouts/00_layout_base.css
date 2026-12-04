@@ -1,0 +1,76 @@
+/**
+ * ==============================================================================
+ * Universal UI Layouts — Base Primitives & Responsive Shell Engine (00_layout_base.css)
+ * Pure Vanilla CSS · 100% Auto-Themed via --theme-* Custom Properties
+ * ==============================================================================
+ */
+
+:root {
+  --layout-max-width: 1180px;
+  --layout-prose-width: 68ch;
+  --layout-sidebar-width: 256px;
+  --layout-sidebar-mini: 68px;
+  --layout-gap: 1.25rem;
+  --layout-transition: 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Smooth layout transitions (respects reduced motion) */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --layout-transition: 0ms linear;
+  }
+}
+
+/* Container-query enabled modular surface */
+.ui-surface-card {
+  container-type: inline-size;
+  background-color: var(--theme-surface);
+  color: var(--theme-text);
+  border: var(--theme-border, 1px solid rgba(127, 127, 127, 0.25));
+  border-radius: var(--theme-border-radius, 12px);
+  box-shadow: var(--theme-shadow, none);
+  backdrop-filter: var(--theme-backdrop, none);
+  -webkit-backdrop-filter: var(--theme-backdrop, none);
+  transition: transform var(--layout-transition), box-shadow var(--layout-transition), border-color var(--layout-transition);
+}
+
+.ui-panel-subtle {
+  background-color: var(--theme-surface-container);
+  color: var(--theme-text);
+  border: var(--theme-border-subtle, 1px solid rgba(127, 127, 127, 0.16));
+  border-radius: min(var(--theme-border-radius, 10px), 14px);
+}
+
+.ui-pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.24rem 0.65rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: var(--theme-btn-radius, 9999px);
+  background: var(--theme-primary-container);
+  color: var(--theme-on-primary-container);
+  border: var(--theme-border-subtle);
+}
+
+/* Scrollbar styling synchronized with active theme */
+.ui-scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(127, 127, 127, 0.35) transparent;
+}
+.ui-scroll-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.ui-scroll-thin::-webkit-scrollbar-thumb {
+  background: rgba(127, 127, 127, 0.32);
+  border-radius: 9999px;
+}
+
+/* Responsive Utility Grid */
+.ui-auto-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: var(--layout-gap);
+}

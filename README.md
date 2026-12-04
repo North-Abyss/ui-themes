@@ -1,7 +1,7 @@
 <div align="center">
 
 # 🎨 Universal UI Themes
-### Public UI Template of PT · Zero-Dependency Design Tokens, 34 Themes & 11 Palettes in Pure Vanilla CSS
+### Public UI Template of PT · Zero-Dependency Design Tokens, 34 Themes, 14 Layouts & 11 Palettes in Pure Vanilla CSS
 
 [![GitHub Pages](https://img.shields.io/badge/Live_Showcase-GitHub_Pages-8A2BE2?style=for-the-badge&logo=github)](https://north-abyss.github.io/ui-themes/)
 [![Presets](https://img.shields.io/badge/Themes-34_Active_Presets-blue?style=for-the-badge)](https://north-abyss.github.io/ui-themes/)
@@ -16,7 +16,7 @@
   <i>Full Morphisms UI Suite (Skeuomorphism, Neumorphism, Glassmorphism 2.0, Claymorphism 3D, Neo-Brutalism, Spatial visionOS) + 8 Developer Syntax Themes with Light/Dark pairing &amp; Auto System mode.</i>
 </p>
 
-[**🚀 Live Showcase & UI Modular Studio**](https://north-abyss.github.io/ui-themes/) · [**🎨 Full Palette Reference**](docs/THEMES_AND_PALETTES.md) · [**🌐 Portfolio**](https://north-abyss.github.io/Portfolio)
+[**🚀 Live Showcase & UI Modular Studio**](https://north-abyss.github.io/ui-themes/) · [**🎨 Full Palette Reference**](docs/THEMES_AND_PALETTES.md) · [**📐 14 Layout Shapes**](docs/LAYOUTS_AND_SHAPES.md) · [**🌐 Portfolio**](https://north-abyss.github.io/Portfolio)
 
 </div>
 
@@ -39,14 +39,15 @@
 Add the stylesheet to your `<head>` and set `data-theme` on `<html>`:
 
 ```html
-<!-- Production minified bundle via jsDelivr CDN -->
+<!-- Unified bundle: 34 Themes + 14 Responsive Layout Shapes -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/North-Abyss/ui-themes@main/dist/universal-ui.min.css">
+
+<!-- Or Themes-only / Layouts-only -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/North-Abyss/ui-themes@main/dist/universal-themes.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/North-Abyss/ui-themes@main/dist/universal-layouts.min.css">
 
-<!-- Or unminified -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/North-Abyss/ui-themes@main/dist/universal-themes.css">
-
-<!-- Activate any of the 34 themes -->
-<html data-theme="tokyo-night">
+<!-- Activate any theme + layout shape -->
+<html data-theme="tokyo-night" data-layout="sidebar-shell">
 ```
 
 ### Option 2 — Use as a GitHub Template or Clone

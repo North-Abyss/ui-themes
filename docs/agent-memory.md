@@ -110,7 +110,10 @@ Record significant architectural choices here (Date, Decision, Reason, Trade-off
   - **Context:** Needed a public, zero-dependency UI PT template with live interactive customization and seamless downstream synchronization.
   - **Status:** APPROVED.
 
-- **ADR-010 [2026-11-25]: 34 Theme Presets, 11 Famous Palettes, Left Theme Explorer & Public Template Docs**
+- **ADR-011 [2026-12-04]: Auto-Themed 14 Layout Shapes & Blueprint Studio**
+  - **Decision:** Added `src/layouts/` (`00_layout_base.css`, `01_shell_layouts.css`, `02_app_layouts.css`, `index.css`) compiled into `dist/universal-layouts.min.css` and unified `dist/universal-ui.min.css`. Added live `data-layout` shell switching (`classic-stack`, `bento-grid`, `sidebar-shell`, `top-bar`, `bottom-bar`, `docs-portal`, `book-reader`, `spatial-deck`, `split-timeline`), an interactive 14-blueprint studio with Desktop/Tablet/Mobile device frame previewing, copyable CDN URL inputs, and standalone `<layout>-starter.html` downloads. Fixed `9999px` pill-radius leaks on Studio containers.
+  - **Context:** Themes alone lacked structural page shapes; decoupling layout geometry via CSS custom properties makes every shape automatically adapt to all 34 themes and 11 palettes.
+  - **Status:** APPROVED.
   - **Decision:** Expanded catalog to 34 active presets across 27 modular preset files (12 Light, 14 Modern Dark/Spatial, 8 Developer Syntax) plus 11 Famous Website & Retro Palettes (including Resurrect-64). Added Left Theme Explorer drawer (`⌘B`, live `⌘K` search, High-Contrast, Compact Density, Surprise Me, JSON/CSS export), expanded form components, and documented full theme & palette hex values in `README.md` and `docs/THEMES_AND_PALETTES.md`. Sanitized public tree as the Public UI Template of PT.
   - **Context:** Make themes and palettes effortless to browse, copy, customize, and consume publicly.
   - **Status:** APPROVED.

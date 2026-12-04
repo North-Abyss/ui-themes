@@ -1,0 +1,340 @@
+/**
+ * ==============================================================================
+ * Universal UI Layouts — Page & Navigation Shell Shapes (01_shell_layouts.css)
+ * Shapes: classic-stack, bento-grid, sidebar-shell, top-bar, bottom-bar,
+ *         docs-portal, spatial-deck, split-timeline
+ * ==============================================================================
+ */
+
+/* --------------------------------------------------------------------------
+   1. Classic Stack (Default)
+   -------------------------------------------------------------------------- */
+[data-layout="classic-stack"] .container {
+  max-width: 1040px;
+}
+
+/* --------------------------------------------------------------------------
+   2. Bento Modular Grid (Asymmetric Dribbble Mosaic)
+   -------------------------------------------------------------------------- */
+[data-layout="bento-grid"] .container {
+  max-width: 1320px;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1.35rem;
+  align-items: stretch;
+}
+[data-layout="bento-grid"] .hero-banner,
+[data-layout="bento-grid"] [data-section-id="layouts"],
+[data-layout="bento-grid"] [data-section-id="forms"],
+[data-layout="bento-grid"] [data-section-id="tables"],
+[data-layout="bento-grid"] [data-section-id="sandbox"] {
+  grid-column: span 12;
+}
+[data-layout="bento-grid"] [data-section-id="buttons"],
+[data-layout="bento-grid"] [data-section-id="bento"],
+[data-layout="bento-grid"] [data-section-id="tabs"],
+[data-layout="bento-grid"] [data-section-id="dialogs"],
+[data-layout="bento-grid"] [data-section-id="telemetry"],
+[data-layout="bento-grid"] [data-section-id="cdn"],
+[data-layout="bento-grid"] [data-section-id="badges"] {
+  grid-column: span 6;
+}
+[data-layout="bento-grid"] [data-section-id="telemetry"] {
+  grid-column: span 7;
+}
+[data-layout="bento-grid"] [data-section-id="badges"] {
+  grid-column: span 5;
+}
+[data-layout="bento-grid"] footer {
+  grid-column: span 12;
+}
+
+@media (max-width: 1024px) {
+  [data-layout="bento-grid"] .container {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  [data-layout="bento-grid"] [data-section-id] {
+    grid-column: span 6;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. Collapsible Sidebar Pro & 6. Docs Portal & 7. Spatial Deck Rails
+   -------------------------------------------------------------------------- */
+.ui-shell-rail {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  [data-layout="sidebar-shell"]:not(.explorer-docked) .ui-shell-rail,
+  [data-layout="docs-portal"]:not(.explorer-docked) .ui-shell-rail,
+  [data-layout="spatial-deck"]:not(.explorer-docked) .ui-shell-rail {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 72px;
+    left: 1rem;
+    width: 224px;
+    max-height: calc(100dvh - 96px);
+    padding: 0.85rem;
+    gap: 0.35rem;
+    background: var(--theme-surface);
+    border: var(--theme-border);
+    border-radius: min(var(--theme-border-radius, 14px), 18px);
+    box-shadow: var(--theme-shadow);
+    backdrop-filter: var(--theme-backdrop, blur(16px));
+    -webkit-backdrop-filter: var(--theme-backdrop, blur(16px));
+    z-index: 900;
+    overflow-y: auto;
+  }
+
+  [data-layout="sidebar-shell"]:not(.explorer-docked) .container,
+  [data-layout="docs-portal"]:not(.explorer-docked) .container,
+  [data-layout="spatial-deck"]:not(.explorer-docked) .container {
+    margin-left: 260px;
+    max-width: calc(100% - 284px);
+  }
+
+  /* Spatial Deck: Floating Glass Pill Rail + Layered Depth */
+  [data-layout="spatial-deck"]:not(.explorer-docked) .ui-shell-rail {
+    border-radius: 24px;
+    box-shadow: var(--theme-shadow-hover, 0 20px 48px rgba(0, 0, 0, 0.28));
+  }
+  [data-layout="spatial-deck"] .section-card {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  [data-layout="spatial-deck"] .section-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--theme-shadow-hover, 0 18px 42px rgba(0, 0, 0, 0.22));
+  }
+}
+
+.ui-shell-rail-title {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--theme-text-muted);
+  padding: 0.25rem 0.6rem;
+}
+
+.ui-shell-rail-link {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.45rem 0.65rem;
+  border-radius: min(var(--theme-btn-radius, 8px), 10px);
+  color: var(--theme-text-muted);
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+  transition: all 0.16s ease;
+}
+.ui-shell-rail-link:hover,
+.ui-shell-rail-link.active {
+  background: var(--theme-primary-container);
+  color: var(--theme-on-primary-container);
+  border-color: rgba(var(--theme-primary-rgb, 59, 130, 246), 0.28);
+}
+
+/* Docs Portal Right Outline Rail */
+.ui-docs-toc {
+  display: none;
+}
+@media (min-width: 1360px) {
+  [data-layout="docs-portal"]:not(.studio-docked) .ui-docs-toc {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 72px;
+    right: 1.25rem;
+    width: 210px;
+    padding: 0.9rem;
+    gap: 0.35rem;
+    background: var(--theme-surface);
+    border: var(--theme-border-subtle);
+    border-radius: min(var(--theme-border-radius, 12px), 14px);
+    z-index: 900;
+  }
+  [data-layout="docs-portal"]:not(.studio-docked):not(.explorer-docked) .container {
+    margin-left: 260px;
+    margin-right: 245px;
+    max-width: calc(100% - 505px);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. Top Bar SaaS Sub-Nav Ribbon
+   -------------------------------------------------------------------------- */
+.ui-topbar-ribbon {
+  display: none;
+}
+[data-layout="top-bar"] .ui-topbar-ribbon {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  max-width: 1220px;
+  margin: 1rem auto 0;
+  padding: 0.55rem 1rem;
+  background: var(--theme-surface);
+  border: var(--theme-border);
+  border-radius: var(--theme-btn-radius, 9999px);
+  box-shadow: var(--theme-shadow-sm);
+  overflow-x: auto;
+}
+[data-layout="top-bar"] .container {
+  max-width: 1220px;
+  margin-top: 1.25rem;
+}
+
+.ui-topbar-pills {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: nowrap;
+}
+.ui-topbar-pill {
+  padding: 0.32rem 0.75rem;
+  border-radius: var(--theme-btn-radius, 9999px);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--theme-text-muted);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+.ui-topbar-pill:hover,
+.ui-topbar-pill.active {
+  background: var(--theme-primary);
+  color: var(--theme-on-primary);
+}
+
+/* --------------------------------------------------------------------------
+   5. Floating Bottom Dock (macOS / iOS Dynamic Island)
+   -------------------------------------------------------------------------- */
+.ui-bottom-dock {
+  display: none;
+}
+[data-layout="bottom-bar"] .ui-bottom-dock,
+[data-layout="spatial-deck"] .ui-bottom-dock {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  position: fixed;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.45rem 0.65rem;
+  background: var(--theme-surface);
+  color: var(--theme-text);
+  border: var(--theme-border);
+  border-radius: min(var(--theme-btn-radius, 9999px), 24px);
+  box-shadow: var(--theme-shadow-hover, 0 14px 36px rgba(0, 0, 0, 0.28));
+  backdrop-filter: var(--theme-backdrop, blur(18px));
+  -webkit-backdrop-filter: var(--theme-backdrop, blur(18px));
+  z-index: 950;
+  max-width: calc(100vw - 1.5rem);
+  overflow-x: auto;
+}
+[data-layout="bottom-bar"] .container,
+[data-layout="spatial-deck"] .container {
+  padding-bottom: 5.5rem;
+}
+[data-layout="bottom-bar"] .toast-notification.show,
+[data-layout="spatial-deck"] .toast-notification.show {
+  bottom: 5rem;
+}
+
+.ui-dock-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.42rem 0.75rem;
+  border-radius: min(var(--theme-btn-radius, 9999px), 18px);
+  border: none;
+  background: transparent;
+  color: var(--theme-text-muted);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease;
+}
+.ui-dock-item:hover {
+  transform: translateY(-3px) scale(1.04);
+  background: var(--theme-surface-container);
+  color: var(--theme-text);
+}
+.ui-dock-item.active {
+  background: var(--theme-primary);
+  color: var(--theme-on-primary);
+}
+
+@media (max-width: 640px) {
+  .ui-dock-item .dock-lbl {
+    display: none;
+  }
+  .ui-dock-item {
+    padding: 0.48rem 0.62rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   8. Split-Screen Fixed Hero + Timeline Catalog (Square UI Catalog Style)
+   -------------------------------------------------------------------------- */
+@media (min-width: 1080px) {
+  [data-layout="split-timeline"] .container {
+    max-width: 1360px;
+    display: grid;
+    grid-template-columns: 380px minmax(0, 1fr);
+    gap: 2rem;
+    align-items: start;
+  }
+  [data-layout="split-timeline"] .hero-banner {
+    position: sticky;
+    top: 80px;
+    text-align: left;
+  }
+  [data-layout="split-timeline"] .section-card {
+    grid-column: 2;
+  }
+  [data-layout="split-timeline"] footer {
+    grid-column: 2;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   9. Book Reader Mode (65ch Distraction-Free Prose)
+   -------------------------------------------------------------------------- */
+[data-layout="book-reader"] .container {
+  max-width: 740px;
+  gap: 1.75rem;
+}
+[data-layout="book-reader"] .section-card {
+  border-left: none;
+  border-right: none;
+  box-shadow: none;
+  padding: 2rem 1.5rem;
+}
+[data-layout="book-reader"] .hero-banner {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  border-bottom: var(--theme-border-subtle);
+  border-radius: 0;
+}
+
+.ui-reader-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: var(--theme-primary);
+  z-index: 1200;
+  transition: width 0.1s linear;
+}
