@@ -105,3 +105,43 @@
   --theme-font-mono: var(--font-mono);
   --theme-backdrop: none;
 }
+
+/* Skeuomorphism Tactile Bevels & Recessed Display Wells */
+[data-theme="skeuomorphism"] :is(.section-card, .ui-surface-card, .ui-tpl-post-card, .ui-tpl-knowledge-card, .ui-tpl-kanban-card, .bento-tile),
+[data-theme="skeuo-light"] :is(.section-card, .ui-surface-card, .ui-tpl-post-card, .ui-tpl-knowledge-card, .ui-tpl-kanban-card, .bento-tile) {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.65) 0%, rgba(0, 0, 0, 0.04) 100%);
+  box-shadow: var(--theme-shadow) !important;
+}
+
+[data-theme="skeuomorphism-dark"] :is(.section-card, .ui-surface-card, .ui-tpl-post-card, .ui-tpl-knowledge-card, .ui-tpl-kanban-card, .bento-tile),
+[data-theme="skeuo-dark"] :is(.section-card, .ui-surface-card, .ui-tpl-post-card, .ui-tpl-knowledge-card, .ui-tpl-kanban-card, .bento-tile) {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(0, 0, 0, 0.20) 100%);
+  box-shadow: var(--theme-shadow) !important;
+}
+
+[data-theme="skeuomorphism"] :is(.form-input, .ui-tpl-google-bar),
+[data-theme="skeuo-light"] :is(.form-input, .ui-tpl-google-bar),
+[data-theme="skeuomorphism-dark"] :is(.form-input, .ui-tpl-google-bar),
+[data-theme="skeuo-dark"] :is(.form-input, .ui-tpl-google-bar) {
+  box-shadow: var(--theme-shadow-inset) !important;
+}
+
+[data-theme="skeuomorphism"] .btn:not(.btn-primary):not(.btn-danger),
+[data-theme="skeuo-light"] .btn:not(.btn-primary):not(.btn-danger) {
+  background-image: linear-gradient(180deg, #FFFFFF 0%, #E8EAEF 100%);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12), inset 0 1px 0 #FFFFFF !important;
+  border: 1px solid rgba(0, 0, 0, 0.15) !important;
+}
+
+[data-theme="skeuomorphism"] .btn-primary,
+[data-theme="skeuo-light"] .btn-primary {
+  background-image: linear-gradient(180deg, #D95F00 0%, #B84A00 100%) !important;
+  color: #FFFFFF !important;
+}
+
+[data-theme="skeuomorphism-dark"] .btn:not(.btn-primary):not(.btn-danger),
+[data-theme="skeuo-dark"] .btn:not(.btn-primary):not(.btn-danger) {
+  background-image: linear-gradient(180deg, #32353B 0%, #202226 100%);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
+  border: 1px solid #141517 !important;
+}

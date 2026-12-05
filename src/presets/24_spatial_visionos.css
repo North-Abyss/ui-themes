@@ -13,9 +13,9 @@
   --theme-bg-subtle: #121520;
 
   /* Ambient Spatial Mesh Backdrop */
-  --theme-canvas-pattern: radial-gradient(circle at 50% 15%, rgba(0, 122, 255, 0.20) 0%, transparent 55%),
-                          radial-gradient(circle at 85% 80%, rgba(48, 209, 88, 0.15) 0%, transparent 50%),
-                          radial-gradient(circle at 15% 75%, rgba(255, 159, 10, 0.15) 0%, transparent 45%);
+  --theme-canvas-pattern: radial-gradient(circle at 22% 18%, rgba(0, 122, 255, 0.34) 0%, transparent 50%),
+                          radial-gradient(circle at 82% 76%, rgba(48, 209, 88, 0.24) 0%, transparent 48%),
+                          radial-gradient(circle at 18% 82%, rgba(255, 159, 10, 0.22) 0%, transparent 44%);
   --theme-canvas-size: 100% 100%;
 
   --theme-surface: rgba(255, 255, 255, 0.08);
@@ -52,5 +52,27 @@
 
   --theme-font: -apple-system, BlinkMacSystemFont, "SF Pro Display", var(--font-sans);
   --theme-font-mono: var(--font-mono);
-  --theme-backdrop: blur(28px) saturate(200%);
+  --theme-backdrop: blur(28px) saturate(210%);
+}
+
+/* Apple visionOS Volumetric Liquid Glass Physics */
+[data-theme="visionos"] .ui-app-frame,
+[data-theme="spatial-ui"] .ui-app-frame {
+  background-color: #090B10 !important;
+  background-image: var(--theme-canvas-pattern) !important;
+  background-size: cover !important;
+}
+
+[data-theme="visionos"] :is(.section-card, .ui-surface-card, .ui-tpl-knowledge-card, .ui-tpl-post-card, .ui-tpl-aichat-box, .ui-tpl-kanban-card, .bento-tile, .hero-banner),
+[data-theme="spatial-ui"] :is(.section-card, .ui-surface-card, .ui-tpl-knowledge-card, .ui-tpl-post-card, .ui-tpl-aichat-box, .ui-tpl-kanban-card, .bento-tile, .hero-banner) {
+  backdrop-filter: blur(28px) saturate(210%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(210%) !important;
+  box-shadow: var(--theme-shadow), inset 0 1.5px 0 rgba(255, 255, 255, 0.48), inset 0 -1px 0 rgba(255, 255, 255, 0.10) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+}
+
+[data-theme="visionos"] :is(.ui-surface-card, .bento-tile):hover,
+[data-theme="spatial-ui"] :is(.ui-surface-card, .bento-tile):hover {
+  box-shadow: var(--theme-shadow-hover) !important;
+  border-color: rgba(255, 255, 255, 0.48) !important;
 }

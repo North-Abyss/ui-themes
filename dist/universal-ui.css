@@ -111,11 +111,13 @@
   --theme-bg: var(--pal-neutral-98);
   --theme-bg-subtle: var(--pal-neutral-95);
   
-  /* M3 Surface Container Hierarchy */
+  /* M3 5-Tier Tonal Surface Container Hierarchy */
+  --theme-surface-lowest: #FFFFFF;
   --theme-surface: var(--pal-neutral-99);
   --theme-surface-container-low: var(--pal-neutral-96);
   --theme-surface-container: var(--pal-neutral-94);
   --theme-surface-container-high: var(--pal-neutral-92);
+  --theme-surface-highest: var(--pal-neutral-87);
   --theme-surface-elevated: var(--theme-surface-container);
 
   --theme-text: var(--pal-neutral-10);
@@ -150,6 +152,28 @@
   --theme-backdrop: none;
 }
 
+/* Material 3 Tonal Elevation Physics */
+[data-theme="material3"] :is(.section-card, .ui-surface-card, .ui-tpl-post-card, .ui-tpl-knowledge-card, .ui-tpl-kanban-card),
+[data-theme="material3-light"] :is(.section-card, .ui-surface-card, .ui-tpl-post-card, .ui-tpl-knowledge-card, .ui-tpl-kanban-card),
+[data-theme="material3-dark"] :is(.section-card, .ui-surface-card, .ui-tpl-post-card, .ui-tpl-knowledge-card, .ui-tpl-kanban-card) {
+  background-color: var(--theme-surface-container-low) !important;
+  border-color: transparent !important;
+}
+
+[data-theme="material3"] :is(.ui-panel-subtle, .ui-tpl-kanban-col, .ui-tpl-social-aside, .ui-tpl-reader-toc),
+[data-theme="material3-light"] :is(.ui-panel-subtle, .ui-tpl-kanban-col, .ui-tpl-social-aside, .ui-tpl-reader-toc),
+[data-theme="material3-dark"] :is(.ui-panel-subtle, .ui-tpl-kanban-col, .ui-tpl-social-aside, .ui-tpl-reader-toc) {
+  background-color: var(--theme-surface-container) !important;
+}
+
+[data-theme="material3"] :is(.form-input, .ui-tpl-google-bar),
+[data-theme="material3-light"] :is(.form-input, .ui-tpl-google-bar),
+[data-theme="material3-dark"] :is(.form-input, .ui-tpl-google-bar) {
+  background-color: var(--theme-surface-container-high) !important;
+  border: none !important;
+  border-bottom: 2px solid var(--theme-primary) !important;
+}
+
 [data-theme="material3-dark"] {
   --theme-name: "Material 3 Dark";
   --theme-mode: dark;
@@ -157,10 +181,12 @@
   --theme-bg: var(--pal-neutral-6);
   --theme-bg-subtle: var(--pal-neutral-10);
 
+  --theme-surface-lowest: var(--pal-neutral-4, #0F0D13);
   --theme-surface: var(--pal-neutral-10);
   --theme-surface-container-low: var(--pal-neutral-12);
   --theme-surface-container: var(--pal-neutral-17);
   --theme-surface-container-high: var(--pal-neutral-22);
+  --theme-surface-highest: var(--pal-neutral-24);
   --theme-surface-elevated: var(--theme-surface-container);
 
   --theme-text: var(--pal-neutral-90);
@@ -192,6 +218,28 @@
   --theme-font: var(--font-sans);
   --theme-font-mono: var(--font-mono);
   --theme-backdrop: none;
+}
+
+/* Material 3 Tonal Elevation Physics */
+[data-theme="material3"] :is(.section-card, .ui-surface-card, .ui-tpl-post-card, .ui-tpl-knowledge-card, .ui-tpl-kanban-card),
+[data-theme="material3-light"] :is(.section-card, .ui-surface-card, .ui-tpl-post-card, .ui-tpl-knowledge-card, .ui-tpl-kanban-card),
+[data-theme="material3-dark"] :is(.section-card, .ui-surface-card, .ui-tpl-post-card, .ui-tpl-knowledge-card, .ui-tpl-kanban-card) {
+  background-color: var(--theme-surface-container-low) !important;
+  border-color: transparent !important;
+}
+
+[data-theme="material3"] :is(.ui-panel-subtle, .ui-tpl-kanban-col, .ui-tpl-social-aside, .ui-tpl-reader-toc),
+[data-theme="material3-light"] :is(.ui-panel-subtle, .ui-tpl-kanban-col, .ui-tpl-social-aside, .ui-tpl-reader-toc),
+[data-theme="material3-dark"] :is(.ui-panel-subtle, .ui-tpl-kanban-col, .ui-tpl-social-aside, .ui-tpl-reader-toc) {
+  background-color: var(--theme-surface-container) !important;
+}
+
+[data-theme="material3"] :is(.form-input, .ui-tpl-google-bar),
+[data-theme="material3-light"] :is(.form-input, .ui-tpl-google-bar),
+[data-theme="material3-dark"] :is(.form-input, .ui-tpl-google-bar) {
+  background-color: var(--theme-surface-container-high) !important;
+  border: none !important;
+  border-bottom: 2px solid var(--theme-primary) !important;
 }
 /**
  * ==============================================================================
@@ -306,13 +354,14 @@
   --theme-bg-subtle: #111827;
 
   /* Ambient Mesh Glow Backdrop */
-  --theme-canvas-pattern: radial-gradient(circle at 15% 20%, rgba(59, 130, 246, 0.20) 0%, transparent 45%),
-                          radial-gradient(circle at 85% 75%, rgba(147, 51, 234, 0.20) 0%, transparent 50%);
+  --theme-canvas-pattern: radial-gradient(circle at 14% 18%, rgba(56, 189, 248, 0.34) 0%, transparent 45%),
+                          radial-gradient(circle at 86% 24%, rgba(168, 85, 247, 0.30) 0%, transparent 48%),
+                          radial-gradient(circle at 52% 85%, rgba(236, 72, 153, 0.22) 0%, transparent 50%);
   --theme-canvas-size: 100% 100%;
 
-  --theme-surface: rgba(255, 255, 255, 0.06);
-  --theme-surface-container: rgba(255, 255, 255, 0.10);
-  --theme-surface-elevated: rgba(255, 255, 255, 0.15);
+  --theme-surface: rgba(255, 255, 255, 0.08);
+  --theme-surface-container: rgba(255, 255, 255, 0.13);
+  --theme-surface-elevated: rgba(255, 255, 255, 0.19);
 
   --theme-text: #F9FAFB;
   --theme-text-muted: #9CA3AF;
@@ -343,23 +392,23 @@
 
   --theme-font: var(--font-sans);
   --theme-font-mono: var(--font-mono);
-  --theme-backdrop: blur(16px) saturate(180%);
+  --theme-backdrop: blur(22px) saturate(185%);
 }
 
 [data-theme="glass-light"] {
   --theme-name: "Glassmorphism Light";
   --theme-mode: light;
-  --theme-name: "Glassmorphism Light";
-  --theme-bg: #E0E7FF;
+  --theme-bg: #DCE6FF;
   --theme-bg-subtle: #EEF2FF;
 
-  --theme-canvas-pattern: radial-gradient(circle at 20% 30%, rgba(99, 102, 241, 0.25) 0%, transparent 40%),
-                          radial-gradient(circle at 80% 80%, rgba(236, 72, 153, 0.20) 0%, transparent 45%);
+  --theme-canvas-pattern: radial-gradient(circle at 18% 22%, rgba(79, 70, 229, 0.32) 0%, transparent 44%),
+                          radial-gradient(circle at 84% 72%, rgba(236, 72, 153, 0.28) 0%, transparent 48%),
+                          radial-gradient(circle at 50% 45%, rgba(56, 189, 248, 0.24) 0%, transparent 52%);
   --theme-canvas-size: 100% 100%;
 
-  --theme-surface: rgba(255, 255, 255, 0.45);
-  --theme-surface-container: rgba(255, 255, 255, 0.65);
-  --theme-surface-elevated: rgba(255, 255, 255, 0.85);
+  --theme-surface: rgba(255, 255, 255, 0.42);
+  --theme-surface-container: rgba(255, 255, 255, 0.62);
+  --theme-surface-elevated: rgba(255, 255, 255, 0.82);
 
   --theme-text: #1E293B;
   --theme-text-muted: #64748B;
@@ -389,7 +438,41 @@
 
   --theme-font: var(--font-sans);
   --theme-font-mono: var(--font-mono);
-  --theme-backdrop: blur(16px) saturate(180%);
+  --theme-backdrop: blur(22px) saturate(185%);
+}
+
+/* Liquid Glass Surface Physics */
+[data-theme="glassmorphism"] .ui-app-frame,
+[data-theme="glass-dark"] .ui-app-frame,
+[data-theme="glass-light"] .ui-app-frame {
+  background-color: transparent !important;
+  background-image: var(--theme-canvas-pattern) !important;
+  background-size: cover !important;
+}
+
+[data-theme="glassmorphism"] :is(.section-card, .ui-surface-card, .ui-tpl-knowledge-card, .ui-tpl-post-card, .ui-tpl-aichat-box, .ui-tpl-kanban-card, .bento-tile, .hero-banner),
+[data-theme="glass-dark"] :is(.section-card, .ui-surface-card, .ui-tpl-knowledge-card, .ui-tpl-post-card, .ui-tpl-aichat-box, .ui-tpl-kanban-card, .bento-tile, .hero-banner) {
+  backdrop-filter: blur(22px) saturate(185%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(185%) !important;
+  box-shadow: var(--theme-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.36), inset 0 -1px 0 rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+}
+
+[data-theme="glass-light"] :is(.section-card, .ui-surface-card, .ui-tpl-knowledge-card, .ui-tpl-post-card, .ui-tpl-aichat-box, .ui-tpl-kanban-card, .bento-tile, .hero-banner) {
+  backdrop-filter: blur(22px) saturate(185%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(185%) !important;
+  box-shadow: var(--theme-shadow), inset 0 1.5px 0 rgba(255, 255, 255, 0.82), inset 0 -1px 0 rgba(255, 255, 255, 0.35) !important;
+  border: 1px solid rgba(255, 255, 255, 0.62) !important;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  [data-theme="glassmorphism"] :is(.section-card, .ui-surface-card),
+  [data-theme="glass-dark"] :is(.section-card, .ui-surface-card),
+  [data-theme="glass-light"] :is(.section-card, .ui-surface-card) {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: var(--theme-bg-subtle) !important;
+  }
 }
 /**
  * ==============================================================================
@@ -480,7 +563,7 @@
 
   --theme-accent: #34D399;
   --theme-danger: #FB7185;
-  --theme-on-danger: #FFFFFF;
+  --theme-on-danger: #450A0A;
 
   --theme-border: none;
   --theme-border-subtle: none;
@@ -507,6 +590,23 @@
   --theme-font: var(--font-sans);
   --theme-font-mono: var(--font-mono);
   --theme-backdrop: none;
+}
+
+/* Claymorphism Puffy 3D Inner-Shadow Cards & Recessed Inputs */
+[data-theme="claymorphism"] :is(.section-card, .ui-surface-card, .ui-tpl-post-card, .ui-tpl-knowledge-card, .ui-tpl-kanban-card, .bento-tile),
+[data-theme="clay-light"] :is(.section-card, .ui-surface-card, .ui-tpl-post-card, .ui-tpl-knowledge-card, .ui-tpl-kanban-card, .bento-tile),
+[data-theme="claymorphism-dark"] :is(.section-card, .ui-surface-card, .ui-tpl-post-card, .ui-tpl-knowledge-card, .ui-tpl-kanban-card, .bento-tile),
+[data-theme="clay-dark"] :is(.section-card, .ui-surface-card, .ui-tpl-post-card, .ui-tpl-knowledge-card, .ui-tpl-kanban-card, .bento-tile) {
+  border: none !important;
+  box-shadow: var(--theme-shadow) !important;
+}
+
+[data-theme="claymorphism"] :is(.form-input, .ui-tpl-google-bar),
+[data-theme="clay-light"] :is(.form-input, .ui-tpl-google-bar),
+[data-theme="claymorphism-dark"] :is(.form-input, .ui-tpl-google-bar),
+[data-theme="clay-dark"] :is(.form-input, .ui-tpl-google-bar) {
+  border: none !important;
+  box-shadow: var(--theme-shadow-inset) !important;
 }
 /**
  * ==============================================================================
@@ -603,6 +703,19 @@
   --theme-font-mono: var(--font-mono);
   --theme-backdrop: none;
 }
+
+/* Neo-Brutalism Hard Offset Shadows & Thick Crisp Borders */
+[data-theme="neobrutalism"] :is(.section-card, .ui-surface-card, .ui-tpl-post-card, .ui-tpl-knowledge-card, .ui-tpl-kanban-card, .bento-tile, .ui-app-frame),
+[data-theme="neobrutalism-dark"] :is(.section-card, .ui-surface-card, .ui-tpl-post-card, .ui-tpl-knowledge-card, .ui-tpl-kanban-card, .bento-tile, .ui-app-frame) {
+  border: var(--theme-border) !important;
+  box-shadow: var(--theme-shadow) !important;
+}
+
+[data-theme="neobrutalism"] :is(.btn, .form-input, .ui-tpl-google-bar),
+[data-theme="neobrutalism-dark"] :is(.btn, .form-input, .ui-tpl-google-bar) {
+  border: var(--theme-border) !important;
+  box-shadow: var(--theme-shadow-sm) !important;
+}
 /**
  * ==============================================================================
  * Preset 06: Neumorphism / Soft UI (Extruded Surface)
@@ -683,7 +796,7 @@
 
   --theme-accent: #A855F7;
   --theme-danger: #F87171;
-  --theme-on-danger: #FFFFFF;
+  --theme-on-danger: #0F172A;
 
   --theme-border: none;
   --theme-border-subtle: none;
@@ -701,6 +814,31 @@
   --theme-font: var(--font-sans);
   --theme-font-mono: var(--font-mono);
   --theme-backdrop: none;
+}
+
+/* Neumorphism Borderless Convex Cards & Concave Inset Inputs */
+[data-theme="neumorphism"] :is(.section-card, .ui-surface-card, .ui-tpl-post-card, .ui-tpl-knowledge-card, .ui-tpl-kanban-card, .bento-tile, .btn),
+[data-theme="neu-light"] :is(.section-card, .ui-surface-card, .ui-tpl-post-card, .ui-tpl-knowledge-card, .ui-tpl-kanban-card, .bento-tile, .btn),
+[data-theme="neumorphism-dark"] :is(.section-card, .ui-surface-card, .ui-tpl-post-card, .ui-tpl-knowledge-card, .ui-tpl-kanban-card, .bento-tile, .btn),
+[data-theme="neu-dark"] :is(.section-card, .ui-surface-card, .ui-tpl-post-card, .ui-tpl-knowledge-card, .ui-tpl-kanban-card, .bento-tile, .btn) {
+  border: none !important;
+  box-shadow: var(--theme-shadow-sm) !important;
+}
+
+[data-theme="neumorphism"] :is(.section-card, .ui-surface-card),
+[data-theme="neu-light"] :is(.section-card, .ui-surface-card),
+[data-theme="neumorphism-dark"] :is(.section-card, .ui-surface-card),
+[data-theme="neu-dark"] :is(.section-card, .ui-surface-card) {
+  box-shadow: var(--theme-shadow) !important;
+}
+
+[data-theme="neumorphism"] :is(.form-input, .ui-tpl-google-bar, .ui-panel-subtle),
+[data-theme="neu-light"] :is(.form-input, .ui-tpl-google-bar, .ui-panel-subtle),
+[data-theme="neumorphism-dark"] :is(.form-input, .ui-tpl-google-bar, .ui-panel-subtle),
+[data-theme="neu-dark"] :is(.form-input, .ui-tpl-google-bar, .ui-panel-subtle) {
+  border: none !important;
+  background-color: var(--theme-bg) !important;
+  box-shadow: var(--theme-shadow-inset) !important;
 }
 /**
  * ==============================================================================
@@ -1697,6 +1835,46 @@
   --theme-font-mono: var(--font-mono);
   --theme-backdrop: none;
 }
+
+/* Skeuomorphism Tactile Bevels & Recessed Display Wells */
+[data-theme="skeuomorphism"] :is(.section-card, .ui-surface-card, .ui-tpl-post-card, .ui-tpl-knowledge-card, .ui-tpl-kanban-card, .bento-tile),
+[data-theme="skeuo-light"] :is(.section-card, .ui-surface-card, .ui-tpl-post-card, .ui-tpl-knowledge-card, .ui-tpl-kanban-card, .bento-tile) {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.65) 0%, rgba(0, 0, 0, 0.04) 100%);
+  box-shadow: var(--theme-shadow) !important;
+}
+
+[data-theme="skeuomorphism-dark"] :is(.section-card, .ui-surface-card, .ui-tpl-post-card, .ui-tpl-knowledge-card, .ui-tpl-kanban-card, .bento-tile),
+[data-theme="skeuo-dark"] :is(.section-card, .ui-surface-card, .ui-tpl-post-card, .ui-tpl-knowledge-card, .ui-tpl-kanban-card, .bento-tile) {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(0, 0, 0, 0.20) 100%);
+  box-shadow: var(--theme-shadow) !important;
+}
+
+[data-theme="skeuomorphism"] :is(.form-input, .ui-tpl-google-bar),
+[data-theme="skeuo-light"] :is(.form-input, .ui-tpl-google-bar),
+[data-theme="skeuomorphism-dark"] :is(.form-input, .ui-tpl-google-bar),
+[data-theme="skeuo-dark"] :is(.form-input, .ui-tpl-google-bar) {
+  box-shadow: var(--theme-shadow-inset) !important;
+}
+
+[data-theme="skeuomorphism"] .btn:not(.btn-primary):not(.btn-danger),
+[data-theme="skeuo-light"] .btn:not(.btn-primary):not(.btn-danger) {
+  background-image: linear-gradient(180deg, #FFFFFF 0%, #E8EAEF 100%);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12), inset 0 1px 0 #FFFFFF !important;
+  border: 1px solid rgba(0, 0, 0, 0.15) !important;
+}
+
+[data-theme="skeuomorphism"] .btn-primary,
+[data-theme="skeuo-light"] .btn-primary {
+  background-image: linear-gradient(180deg, #D95F00 0%, #B84A00 100%) !important;
+  color: #FFFFFF !important;
+}
+
+[data-theme="skeuomorphism-dark"] .btn:not(.btn-primary):not(.btn-danger),
+[data-theme="skeuo-dark"] .btn:not(.btn-primary):not(.btn-danger) {
+  background-image: linear-gradient(180deg, #32353B 0%, #202226 100%);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
+  border: 1px solid #141517 !important;
+}
 /**
  * ==============================================================================
  * Preset 24: Spatial UI (Apple VisionOS / visionOS 2.0)
@@ -1712,9 +1890,9 @@
   --theme-bg-subtle: #121520;
 
   /* Ambient Spatial Mesh Backdrop */
-  --theme-canvas-pattern: radial-gradient(circle at 50% 15%, rgba(0, 122, 255, 0.20) 0%, transparent 55%),
-                          radial-gradient(circle at 85% 80%, rgba(48, 209, 88, 0.15) 0%, transparent 50%),
-                          radial-gradient(circle at 15% 75%, rgba(255, 159, 10, 0.15) 0%, transparent 45%);
+  --theme-canvas-pattern: radial-gradient(circle at 22% 18%, rgba(0, 122, 255, 0.34) 0%, transparent 50%),
+                          radial-gradient(circle at 82% 76%, rgba(48, 209, 88, 0.24) 0%, transparent 48%),
+                          radial-gradient(circle at 18% 82%, rgba(255, 159, 10, 0.22) 0%, transparent 44%);
   --theme-canvas-size: 100% 100%;
 
   --theme-surface: rgba(255, 255, 255, 0.08);
@@ -1751,7 +1929,29 @@
 
   --theme-font: -apple-system, BlinkMacSystemFont, "SF Pro Display", var(--font-sans);
   --theme-font-mono: var(--font-mono);
-  --theme-backdrop: blur(28px) saturate(200%);
+  --theme-backdrop: blur(28px) saturate(210%);
+}
+
+/* Apple visionOS Volumetric Liquid Glass Physics */
+[data-theme="visionos"] .ui-app-frame,
+[data-theme="spatial-ui"] .ui-app-frame {
+  background-color: #090B10 !important;
+  background-image: var(--theme-canvas-pattern) !important;
+  background-size: cover !important;
+}
+
+[data-theme="visionos"] :is(.section-card, .ui-surface-card, .ui-tpl-knowledge-card, .ui-tpl-post-card, .ui-tpl-aichat-box, .ui-tpl-kanban-card, .bento-tile, .hero-banner),
+[data-theme="spatial-ui"] :is(.section-card, .ui-surface-card, .ui-tpl-knowledge-card, .ui-tpl-post-card, .ui-tpl-aichat-box, .ui-tpl-kanban-card, .bento-tile, .hero-banner) {
+  backdrop-filter: blur(28px) saturate(210%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(210%) !important;
+  box-shadow: var(--theme-shadow), inset 0 1.5px 0 rgba(255, 255, 255, 0.48), inset 0 -1px 0 rgba(255, 255, 255, 0.10) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+}
+
+[data-theme="visionos"] :is(.ui-surface-card, .bento-tile):hover,
+[data-theme="spatial-ui"] :is(.ui-surface-card, .bento-tile):hover {
+  box-shadow: var(--theme-shadow-hover) !important;
+  border-color: rgba(255, 255, 255, 0.48) !important;
 }
 /**
  * ==============================================================================
@@ -1911,6 +2111,139 @@
   --theme-shadow-hover: 0 0 30px rgba(1, 205, 254, 0.60), 0 0 15px rgba(255, 113, 206, 0.50);
 
   --theme-font: var(--font-display);
+  --theme-font-mono: var(--font-mono);
+  --theme-backdrop: none;
+}
+/**
+ * ==============================================================================
+ * Preset 28: Dribbble 2025-2026 Modern Studio (Volt Lime, Emerald Obsidian, Amber Editorial)
+ * Aesthetic: High-contrast editorial SaaS, crisp fintech obsidian, warm paper craft
+ * ==============================================================================
+ */
+
+[data-theme="volt-lime"] {
+  --theme-name: "Volt Lime (Nixtio)";
+  --theme-mode: light;
+  --theme-bg: #F6F6F3;
+  --theme-bg-subtle: #ECECE6;
+
+  --theme-surface: #FFFFFF;
+  --theme-surface-container: #F0F0EA;
+  --theme-surface-elevated: #FFFFFF;
+
+  --theme-text: #111111;
+  --theme-text-muted: #5C5C57;
+
+  --theme-primary: #C8F135;
+  --theme-primary-hover: #B8E222;
+  --theme-on-primary: #111111;
+  --theme-primary-container: #ECFCCB;
+  --theme-on-primary-container: #1A2E05;
+
+  --theme-secondary: #111111;
+  --theme-on-secondary: #FFFFFF;
+  --theme-secondary-container: #E5E5DF;
+
+  --theme-accent: #16A34A;
+  --theme-danger: #DC2626;
+  --theme-on-danger: #FFFFFF;
+
+  --theme-border: 1.5px solid #DEDED6;
+  --theme-border-subtle: 1px solid #EAEAE2;
+  --theme-border-radius: 16px;
+  --theme-btn-radius: 8px;
+
+  --theme-shadow-sm: 0 1px 3px rgba(17, 17, 17, 0.06);
+  --theme-shadow: 0 6px 20px rgba(17, 17, 17, 0.06);
+  --theme-shadow-hover: 0 10px 28px rgba(17, 17, 17, 0.10);
+
+  --theme-font: var(--font-sans);
+  --theme-font-mono: var(--font-mono);
+  --theme-backdrop: none;
+}
+
+[data-theme="emerald-obsidian"] {
+  --theme-name: "Emerald Obsidian";
+  --theme-mode: dark;
+  --theme-bg: #0B0D0E;
+  --theme-bg-subtle: #101417;
+
+  --theme-canvas-pattern: radial-gradient(circle at 20% 15%, rgba(16, 185, 129, 0.14) 0%, transparent 45%),
+                          radial-gradient(circle at 85% 80%, rgba(163, 230, 53, 0.10) 0%, transparent 48%);
+  --theme-canvas-size: 100% 100%;
+
+  --theme-surface: #13171A;
+  --theme-surface-container: #1B2126;
+  --theme-surface-elevated: #222A30;
+
+  --theme-text: #F8FAFC;
+  --theme-text-muted: #94A3B8;
+
+  --theme-primary: #10B981;
+  --theme-primary-hover: #34D399;
+  --theme-on-primary: #042F2E;
+  --theme-primary-container: rgba(16, 185, 129, 0.18);
+  --theme-on-primary-container: #A7F3D0;
+
+  --theme-secondary: #A3E635;
+  --theme-on-secondary: #1A2E05;
+  --theme-secondary-container: rgba(163, 230, 53, 0.16);
+
+  --theme-accent: #A3E635;
+  --theme-danger: #F87171;
+  --theme-on-danger: #450A0A;
+
+  --theme-border: 1px solid rgba(16, 185, 129, 0.24);
+  --theme-border-subtle: 1px solid rgba(255, 255, 255, 0.08);
+  --theme-border-radius: 16px;
+  --theme-btn-radius: 8px;
+
+  --theme-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --theme-shadow: 0 10px 30px rgba(0, 0, 0, 0.50);
+  --theme-shadow-hover: 0 14px 36px rgba(16, 185, 129, 0.16);
+
+  --theme-font: var(--font-sans);
+  --theme-font-mono: var(--font-mono);
+  --theme-backdrop: none;
+}
+
+[data-theme="amber-editorial"] {
+  --theme-name: "Amber Editorial";
+  --theme-mode: light;
+  --theme-bg: #FAF6F0;
+  --theme-bg-subtle: #F2ECE2;
+
+  --theme-surface: #FFFFFF;
+  --theme-surface-container: #F5EFE6;
+  --theme-surface-elevated: #FFFFFF;
+
+  --theme-text: #1C1917;
+  --theme-text-muted: #78716C;
+
+  --theme-primary: #B45309;
+  --theme-primary-hover: #92400E;
+  --theme-on-primary: #FFFFFF;
+  --theme-primary-container: #FEF3C7;
+  --theme-on-primary-container: #78350F;
+
+  --theme-secondary: #44403C;
+  --theme-on-secondary: #FFFFFF;
+  --theme-secondary-container: #E7E5E4;
+
+  --theme-accent: #EA580C;
+  --theme-danger: #DC2626;
+  --theme-on-danger: #FFFFFF;
+
+  --theme-border: 1px solid #E7DFD3;
+  --theme-border-subtle: 1px solid #EFE9DF;
+  --theme-border-radius: 12px;
+  --theme-btn-radius: 8px;
+
+  --theme-shadow-sm: 0 1px 3px rgba(28, 25, 23, 0.06);
+  --theme-shadow: 0 6px 20px rgba(28, 25, 23, 0.06);
+  --theme-shadow-hover: 0 10px 28px rgba(217, 119, 6, 0.12);
+
+  --theme-font: Georgia, "Times New Roman", serif;
   --theme-font-mono: var(--font-mono);
   --theme-backdrop: none;
 }
@@ -2340,6 +2673,7 @@
 
 /* Common App Shell Frame */
 .ui-app-frame {
+  position: relative;
   background: var(--theme-bg);
   color: var(--theme-text);
   border: var(--theme-border);
@@ -2374,7 +2708,7 @@
   padding: 0.48rem 0.9rem;
   background: var(--theme-surface-container);
   border: var(--theme-border);
-  border-radius: var(--theme-btn-radius, 9999px);
+  border-radius: min(var(--theme-btn-radius, 10px), 12px);
 }
 .ui-tpl-google-bar input {
   flex: 1;
@@ -2435,6 +2769,10 @@
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
+  min-width: 0;
+}
+.ui-tpl-social-feed input {
+  min-width: 0;
 }
 .ui-tpl-post-card {
   background: var(--theme-surface);
@@ -2580,6 +2918,398 @@
 }
 
 /* --------------------------------------------------------------------------
+   G. Sidebar Pro, Top Bar SaaS, Bottom Dock, Bento, Spatial, Timeline, Docs
+   -------------------------------------------------------------------------- */
+.ui-tpl-sidebar {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  min-height: 400px;
+}
+.ui-tpl-sidebar-aside {
+  background: var(--theme-surface);
+  border-right: var(--theme-border-subtle);
+  padding: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.ui-tpl-sidebar-main {
+  padding: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  min-width: 0;
+}
+
+.ui-tpl-topbar {
+  display: flex;
+  flex-direction: column;
+  min-height: 380px;
+}
+.ui-tpl-topbar-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.7rem 1rem;
+  background: var(--theme-surface);
+  border-bottom: var(--theme-border-subtle);
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+.ui-tpl-topbar-grid {
+  padding: 1.1rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+.ui-tpl-span-2 {
+  grid-column: span 2;
+}
+
+.ui-tpl-bottom {
+  position: relative;
+  min-height: 340px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+.ui-tpl-bottom-dock {
+  align-self: center;
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.42rem 0.6rem;
+  background: var(--theme-surface);
+  border: var(--theme-border);
+  border-radius: min(var(--theme-btn-radius, 12px), 14px);
+  box-shadow: var(--theme-shadow-hover);
+  backdrop-filter: var(--theme-backdrop, none);
+  -webkit-backdrop-filter: var(--theme-backdrop, none);
+}
+
+.ui-tpl-bento {
+  padding: 1.1rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+  min-height: 340px;
+}
+
+.ui-tpl-spatial {
+  padding: 1.25rem;
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  gap: 1rem;
+  min-height: 300px;
+  align-items: center;
+}
+.ui-tpl-spatial-rail {
+  padding: 0.55rem 0.3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  border-radius: min(var(--theme-border-radius, 16px), 24px);
+}
+.ui-tpl-spatial-stage {
+  padding: 1.35rem;
+  border-radius: min(var(--theme-border-radius, 18px), 22px);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+.ui-tpl-spatial-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.25rem;
+}
+
+.ui-tpl-timeline {
+  display: grid;
+  grid-template-columns: 215px minmax(0, 1fr);
+  gap: 1.15rem;
+  padding: 1.15rem;
+  min-height: 360px;
+}
+
+.ui-tpl-docs {
+  display: grid;
+  grid-template-columns: 165px minmax(0, 1fr) 150px;
+  min-height: 380px;
+}
+.ui-tpl-docs-nav {
+  background: var(--theme-surface);
+  border-right: var(--theme-border-subtle);
+  padding: 0.85rem;
+  font-size: 0.78rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.ui-tpl-docs-main {
+  padding: 1.15rem;
+  min-width: 0;
+}
+.ui-tpl-docs-outline {
+  border-left: var(--theme-border-subtle);
+  padding: 0.85rem;
+  font-size: 0.74rem;
+  color: var(--theme-text-muted);
+}
+
+.ui-tpl-classic {
+  padding: 1.25rem;
+  max-width: 620px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+/* --------------------------------------------------------------------------
+   H. Dribbble 2025-2026: Analytics Bento (.ui-tpl-analytics) & Map Explorer (.ui-tpl-map)
+   -------------------------------------------------------------------------- */
+.ui-tpl-analytics {
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  min-height: 380px;
+}
+.ui-tpl-analytics-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.ui-tpl-analytics-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 0.85rem;
+}
+.ui-tpl-spark-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.35rem;
+  height: 76px;
+  margin-top: 0.75rem;
+}
+.ui-tpl-spark-bar {
+  flex: 1;
+  border-radius: 5px 5px 2px 2px;
+  background: var(--theme-primary);
+  opacity: 0.82;
+}
+
+.ui-tpl-map {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  min-height: 390px;
+}
+.ui-tpl-map-list {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  border-right: var(--theme-border-subtle);
+}
+.ui-tpl-map-canvas {
+  position: relative;
+  padding: 1rem;
+  min-height: 220px;
+  background-color: var(--theme-surface-container);
+  background-image: radial-gradient(circle at 25% 30%, color-mix(in srgb, var(--theme-primary) 18%, transparent) 0%, transparent 45%),
+                    linear-gradient(to right, rgba(127,127,127,0.12) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(127,127,127,0.12) 1px, transparent 1px);
+  background-size: 100% 100%, 26px 26px, 26px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.ui-tpl-map-pin {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.26rem 0.55rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  background: var(--theme-primary);
+  color: var(--theme-on-primary);
+  border-radius: 7px;
+  box-shadow: var(--theme-shadow-sm);
+  width: fit-content;
+}
+
+/* --------------------------------------------------------------------------
+   I. UI8 Data-Dense CRM Table (.ui-tpl-crm) & Wix SaaS Pricing (.ui-tpl-pricing)
+   -------------------------------------------------------------------------- */
+.ui-tpl-crm {
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  min-height: 370px;
+}
+.ui-tpl-crm-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.65rem;
+}
+.ui-tpl-crm-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: var(--theme-border-subtle);
+  border-radius: min(var(--theme-border-radius, 10px), 12px);
+  background: var(--theme-surface);
+}
+.ui-tpl-crm-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  text-align: left;
+}
+.ui-tpl-crm-table th,
+.ui-tpl-crm-table td {
+  padding: 0.65rem 0.85rem;
+  border-bottom: var(--theme-border-subtle);
+  white-space: nowrap;
+}
+.ui-tpl-crm-table th {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--theme-text-muted);
+  background: var(--theme-surface-container);
+}
+
+.ui-tpl-pricing {
+  padding: 1.25rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+  align-items: stretch;
+  min-height: 370px;
+}
+.ui-tpl-price-card {
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+.ui-tpl-price-card.featured {
+  border: 2px solid var(--theme-primary) !important;
+  box-shadow: var(--theme-shadow-hover) !important;
+}
+
+/* --------------------------------------------------------------------------
+   J. Simple High-Tech Animated Dashboards & Portfolios (22 Total)
+   -------------------------------------------------------------------------- */
+@keyframes uiFadeSlideUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes uiDrawLine {
+  from { stroke-dashoffset: 360; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes uiPulseDot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.35); opacity: 0.55; }
+}
+
+.ui-tpl-finance,
+.ui-tpl-saas,
+.ui-tpl-portfolio,
+.ui-tpl-animatic {
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  min-height: 360px;
+}
+
+.ui-tpl-finance-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.65rem;
+}
+.ui-tpl-finance-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 0.85rem;
+}
+.ui-tpl-chart-line {
+  fill: none;
+  stroke: var(--theme-primary);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 360;
+  animation: uiDrawLine 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.ui-tpl-meter-track {
+  height: 7px;
+  border-radius: 9999px;
+  background: var(--theme-surface-container);
+  overflow: hidden;
+  margin-top: 0.35rem;
+}
+.ui-tpl-meter-fill {
+  height: 100%;
+  border-radius: 9999px;
+  background: var(--theme-primary);
+  transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.ui-tpl-live-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--theme-primary);
+  animation: uiPulseDot 2s infinite ease-in-out;
+}
+
+.ui-tpl-portfolio-grid,
+.ui-tpl-animatic-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+.ui-tpl-kinetic-card {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.65rem;
+  animation: uiFadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+}
+.ui-tpl-kinetic-card:nth-child(2) { animation-delay: 0.08s; }
+.ui-tpl-kinetic-card:nth-child(3) { animation-delay: 0.16s; }
+.ui-tpl-kinetic-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--theme-shadow-hover) !important;
+  border-color: var(--theme-primary) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-tpl-chart-line,
+  .ui-tpl-live-dot,
+  .ui-tpl-kinetic-card {
+    animation: none !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
    Responsive Frame Rules (Triggered inside Device Frame & Real Viewports)
    -------------------------------------------------------------------------- */
 .ui-device-tablet .ui-tpl-social,
@@ -2592,28 +3322,59 @@
 .ui-device-mobile .ui-tpl-social-aside,
 .ui-device-mobile .ui-tpl-aichat-side,
 .ui-device-mobile .ui-tpl-reader-toc,
-.ui-device-mobile .ui-tpl-split-list {
+.ui-device-mobile .ui-tpl-split-list,
+.ui-device-mobile .ui-tpl-docs-outline {
   display: none;
 }
 .ui-device-tablet .ui-tpl-google-body,
 .ui-device-mobile .ui-tpl-google-body,
 .ui-device-mobile .ui-tpl-aichat,
 .ui-device-mobile .ui-tpl-reader,
-.ui-device-mobile .ui-tpl-split {
+.ui-device-mobile .ui-tpl-split,
+.ui-device-mobile .ui-tpl-kanban,
+.ui-device-mobile .ui-tpl-sidebar,
+.ui-device-mobile .ui-tpl-topbar-grid,
+.ui-device-mobile .ui-tpl-bento,
+.ui-device-mobile .ui-tpl-spatial,
+.ui-device-mobile .ui-tpl-timeline,
+.ui-device-mobile .ui-tpl-docs,
+.ui-device-mobile .ui-tpl-analytics-kpis,
+.ui-device-mobile .ui-tpl-analytics-body,
+.ui-device-mobile .ui-tpl-map,
+.ui-device-mobile .ui-tpl-pricing,
+.ui-device-mobile .ui-tpl-finance-grid,
+.ui-device-mobile .ui-tpl-portfolio-grid,
+.ui-device-mobile .ui-tpl-animatic-grid {
   grid-template-columns: 1fr;
 }
-.ui-device-mobile .ui-tpl-kanban {
-  grid-template-columns: 1fr;
+.ui-device-mobile .ui-tpl-span-2 {
+  grid-column: span 1;
+}
+.ui-device-mobile .ui-tpl-sidebar-aside,
+.ui-device-mobile .ui-tpl-docs-nav,
+.ui-device-mobile .ui-tpl-map-list {
+  border-right: none;
+  border-bottom: var(--theme-border-subtle);
+}
+.ui-device-mobile .ui-tpl-spatial-rail {
+  flex-direction: row;
+  justify-content: center;
 }
 
 @media (max-width: 900px) {
   .ui-tpl-google-body,
-  .ui-tpl-social {
+  .ui-tpl-social,
+  .ui-tpl-docs {
     grid-template-columns: 1fr;
   }
   .ui-tpl-social-nav,
-  .ui-tpl-social-aside {
+  .ui-tpl-social-aside,
+  .ui-tpl-docs-outline {
     display: none;
+  }
+  .ui-tpl-docs-nav {
+    border-right: none;
+    border-bottom: var(--theme-border-subtle);
   }
 }
 
@@ -2621,8 +3382,32 @@
   .ui-tpl-aichat,
   .ui-tpl-reader,
   .ui-tpl-split,
-  .ui-tpl-kanban {
+  .ui-tpl-kanban,
+  .ui-tpl-sidebar,
+  .ui-tpl-topbar-grid,
+  .ui-tpl-bento,
+  .ui-tpl-spatial,
+  .ui-tpl-timeline,
+  .ui-tpl-analytics-kpis,
+  .ui-tpl-analytics-body,
+  .ui-tpl-map,
+  .ui-tpl-pricing,
+  .ui-tpl-finance-grid,
+  .ui-tpl-portfolio-grid,
+  .ui-tpl-animatic-grid {
     grid-template-columns: 1fr;
+  }
+  .ui-tpl-span-2 {
+    grid-column: span 1;
+  }
+  .ui-tpl-sidebar-aside,
+  .ui-tpl-map-list {
+    border-right: none;
+    border-bottom: var(--theme-border-subtle);
+  }
+  .ui-tpl-spatial-rail {
+    flex-direction: row;
+    justify-content: center;
   }
   .ui-tpl-aichat-side,
   .ui-tpl-reader-toc {

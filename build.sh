@@ -41,7 +41,8 @@ cat src/tokens/primitives.css \
     src/presets/24_spatial_visionos.css \
     src/presets/25_e_ink_paper.css \
     src/presets/26_swiss_modernism.css \
-    src/presets/27_vaporwave.css > dist/universal-themes.css
+    src/presets/27_vaporwave.css \
+    src/presets/28_dribbble_modern.css > dist/universal-themes.css
 
 cat src/layouts/00_layout_base.css \
     src/layouts/01_shell_layouts.css \

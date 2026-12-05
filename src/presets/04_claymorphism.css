@@ -87,7 +87,7 @@
 
   --theme-accent: #34D399;
   --theme-danger: #FB7185;
-  --theme-on-danger: #FFFFFF;
+  --theme-on-danger: #450A0A;
 
   --theme-border: none;
   --theme-border-subtle: none;
@@ -114,4 +114,21 @@
   --theme-font: var(--font-sans);
   --theme-font-mono: var(--font-mono);
   --theme-backdrop: none;
+}
+
+/* Claymorphism Puffy 3D Inner-Shadow Cards & Recessed Inputs */
+[data-theme="claymorphism"] :is(.section-card, .ui-surface-card, .ui-tpl-post-card, .ui-tpl-knowledge-card, .ui-tpl-kanban-card, .bento-tile),
+[data-theme="clay-light"] :is(.section-card, .ui-surface-card, .ui-tpl-post-card, .ui-tpl-knowledge-card, .ui-tpl-kanban-card, .bento-tile),
+[data-theme="claymorphism-dark"] :is(.section-card, .ui-surface-card, .ui-tpl-post-card, .ui-tpl-knowledge-card, .ui-tpl-kanban-card, .bento-tile),
+[data-theme="clay-dark"] :is(.section-card, .ui-surface-card, .ui-tpl-post-card, .ui-tpl-knowledge-card, .ui-tpl-kanban-card, .bento-tile) {
+  border: none !important;
+  box-shadow: var(--theme-shadow) !important;
+}
+
+[data-theme="claymorphism"] :is(.form-input, .ui-tpl-google-bar),
+[data-theme="clay-light"] :is(.form-input, .ui-tpl-google-bar),
+[data-theme="claymorphism-dark"] :is(.form-input, .ui-tpl-google-bar),
+[data-theme="clay-dark"] :is(.form-input, .ui-tpl-google-bar) {
+  border: none !important;
+  box-shadow: var(--theme-shadow-inset) !important;
 }

@@ -8,6 +8,7 @@
 
 /* Common App Shell Frame */
 .ui-app-frame {
+  position: relative;
   background: var(--theme-bg);
   color: var(--theme-text);
   border: var(--theme-border);
@@ -42,7 +43,7 @@
   padding: 0.48rem 0.9rem;
   background: var(--theme-surface-container);
   border: var(--theme-border);
-  border-radius: var(--theme-btn-radius, 9999px);
+  border-radius: min(var(--theme-btn-radius, 10px), 12px);
 }
 .ui-tpl-google-bar input {
   flex: 1;
@@ -103,6 +104,10 @@
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
+  min-width: 0;
+}
+.ui-tpl-social-feed input {
+  min-width: 0;
 }
 .ui-tpl-post-card {
   background: var(--theme-surface);
@@ -248,6 +253,398 @@
 }
 
 /* --------------------------------------------------------------------------
+   G. Sidebar Pro, Top Bar SaaS, Bottom Dock, Bento, Spatial, Timeline, Docs
+   -------------------------------------------------------------------------- */
+.ui-tpl-sidebar {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  min-height: 400px;
+}
+.ui-tpl-sidebar-aside {
+  background: var(--theme-surface);
+  border-right: var(--theme-border-subtle);
+  padding: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.ui-tpl-sidebar-main {
+  padding: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  min-width: 0;
+}
+
+.ui-tpl-topbar {
+  display: flex;
+  flex-direction: column;
+  min-height: 380px;
+}
+.ui-tpl-topbar-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.7rem 1rem;
+  background: var(--theme-surface);
+  border-bottom: var(--theme-border-subtle);
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+.ui-tpl-topbar-grid {
+  padding: 1.1rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+.ui-tpl-span-2 {
+  grid-column: span 2;
+}
+
+.ui-tpl-bottom {
+  position: relative;
+  min-height: 340px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+.ui-tpl-bottom-dock {
+  align-self: center;
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.42rem 0.6rem;
+  background: var(--theme-surface);
+  border: var(--theme-border);
+  border-radius: min(var(--theme-btn-radius, 12px), 14px);
+  box-shadow: var(--theme-shadow-hover);
+  backdrop-filter: var(--theme-backdrop, none);
+  -webkit-backdrop-filter: var(--theme-backdrop, none);
+}
+
+.ui-tpl-bento {
+  padding: 1.1rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+  min-height: 340px;
+}
+
+.ui-tpl-spatial {
+  padding: 1.25rem;
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  gap: 1rem;
+  min-height: 300px;
+  align-items: center;
+}
+.ui-tpl-spatial-rail {
+  padding: 0.55rem 0.3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  border-radius: min(var(--theme-border-radius, 16px), 24px);
+}
+.ui-tpl-spatial-stage {
+  padding: 1.35rem;
+  border-radius: min(var(--theme-border-radius, 18px), 22px);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+.ui-tpl-spatial-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.25rem;
+}
+
+.ui-tpl-timeline {
+  display: grid;
+  grid-template-columns: 215px minmax(0, 1fr);
+  gap: 1.15rem;
+  padding: 1.15rem;
+  min-height: 360px;
+}
+
+.ui-tpl-docs {
+  display: grid;
+  grid-template-columns: 165px minmax(0, 1fr) 150px;
+  min-height: 380px;
+}
+.ui-tpl-docs-nav {
+  background: var(--theme-surface);
+  border-right: var(--theme-border-subtle);
+  padding: 0.85rem;
+  font-size: 0.78rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.ui-tpl-docs-main {
+  padding: 1.15rem;
+  min-width: 0;
+}
+.ui-tpl-docs-outline {
+  border-left: var(--theme-border-subtle);
+  padding: 0.85rem;
+  font-size: 0.74rem;
+  color: var(--theme-text-muted);
+}
+
+.ui-tpl-classic {
+  padding: 1.25rem;
+  max-width: 620px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+/* --------------------------------------------------------------------------
+   H. Dribbble 2025-2026: Analytics Bento (.ui-tpl-analytics) & Map Explorer (.ui-tpl-map)
+   -------------------------------------------------------------------------- */
+.ui-tpl-analytics {
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  min-height: 380px;
+}
+.ui-tpl-analytics-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.ui-tpl-analytics-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 0.85rem;
+}
+.ui-tpl-spark-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.35rem;
+  height: 76px;
+  margin-top: 0.75rem;
+}
+.ui-tpl-spark-bar {
+  flex: 1;
+  border-radius: 5px 5px 2px 2px;
+  background: var(--theme-primary);
+  opacity: 0.82;
+}
+
+.ui-tpl-map {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  min-height: 390px;
+}
+.ui-tpl-map-list {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  border-right: var(--theme-border-subtle);
+}
+.ui-tpl-map-canvas {
+  position: relative;
+  padding: 1rem;
+  min-height: 220px;
+  background-color: var(--theme-surface-container);
+  background-image: radial-gradient(circle at 25% 30%, color-mix(in srgb, var(--theme-primary) 18%, transparent) 0%, transparent 45%),
+                    linear-gradient(to right, rgba(127,127,127,0.12) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(127,127,127,0.12) 1px, transparent 1px);
+  background-size: 100% 100%, 26px 26px, 26px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.ui-tpl-map-pin {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.26rem 0.55rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  background: var(--theme-primary);
+  color: var(--theme-on-primary);
+  border-radius: 7px;
+  box-shadow: var(--theme-shadow-sm);
+  width: fit-content;
+}
+
+/* --------------------------------------------------------------------------
+   I. UI8 Data-Dense CRM Table (.ui-tpl-crm) & Wix SaaS Pricing (.ui-tpl-pricing)
+   -------------------------------------------------------------------------- */
+.ui-tpl-crm {
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  min-height: 370px;
+}
+.ui-tpl-crm-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.65rem;
+}
+.ui-tpl-crm-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: var(--theme-border-subtle);
+  border-radius: min(var(--theme-border-radius, 10px), 12px);
+  background: var(--theme-surface);
+}
+.ui-tpl-crm-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  text-align: left;
+}
+.ui-tpl-crm-table th,
+.ui-tpl-crm-table td {
+  padding: 0.65rem 0.85rem;
+  border-bottom: var(--theme-border-subtle);
+  white-space: nowrap;
+}
+.ui-tpl-crm-table th {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--theme-text-muted);
+  background: var(--theme-surface-container);
+}
+
+.ui-tpl-pricing {
+  padding: 1.25rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+  align-items: stretch;
+  min-height: 370px;
+}
+.ui-tpl-price-card {
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+.ui-tpl-price-card.featured {
+  border: 2px solid var(--theme-primary) !important;
+  box-shadow: var(--theme-shadow-hover) !important;
+}
+
+/* --------------------------------------------------------------------------
+   J. Simple High-Tech Animated Dashboards & Portfolios (22 Total)
+   -------------------------------------------------------------------------- */
+@keyframes uiFadeSlideUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes uiDrawLine {
+  from { stroke-dashoffset: 360; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes uiPulseDot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.35); opacity: 0.55; }
+}
+
+.ui-tpl-finance,
+.ui-tpl-saas,
+.ui-tpl-portfolio,
+.ui-tpl-animatic {
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  min-height: 360px;
+}
+
+.ui-tpl-finance-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.65rem;
+}
+.ui-tpl-finance-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 0.85rem;
+}
+.ui-tpl-chart-line {
+  fill: none;
+  stroke: var(--theme-primary);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 360;
+  animation: uiDrawLine 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.ui-tpl-meter-track {
+  height: 7px;
+  border-radius: 9999px;
+  background: var(--theme-surface-container);
+  overflow: hidden;
+  margin-top: 0.35rem;
+}
+.ui-tpl-meter-fill {
+  height: 100%;
+  border-radius: 9999px;
+  background: var(--theme-primary);
+  transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.ui-tpl-live-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--theme-primary);
+  animation: uiPulseDot 2s infinite ease-in-out;
+}
+
+.ui-tpl-portfolio-grid,
+.ui-tpl-animatic-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+.ui-tpl-kinetic-card {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.65rem;
+  animation: uiFadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+}
+.ui-tpl-kinetic-card:nth-child(2) { animation-delay: 0.08s; }
+.ui-tpl-kinetic-card:nth-child(3) { animation-delay: 0.16s; }
+.ui-tpl-kinetic-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--theme-shadow-hover) !important;
+  border-color: var(--theme-primary) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-tpl-chart-line,
+  .ui-tpl-live-dot,
+  .ui-tpl-kinetic-card {
+    animation: none !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
    Responsive Frame Rules (Triggered inside Device Frame & Real Viewports)
    -------------------------------------------------------------------------- */
 .ui-device-tablet .ui-tpl-social,
@@ -260,28 +657,59 @@
 .ui-device-mobile .ui-tpl-social-aside,
 .ui-device-mobile .ui-tpl-aichat-side,
 .ui-device-mobile .ui-tpl-reader-toc,
-.ui-device-mobile .ui-tpl-split-list {
+.ui-device-mobile .ui-tpl-split-list,
+.ui-device-mobile .ui-tpl-docs-outline {
   display: none;
 }
 .ui-device-tablet .ui-tpl-google-body,
 .ui-device-mobile .ui-tpl-google-body,
 .ui-device-mobile .ui-tpl-aichat,
 .ui-device-mobile .ui-tpl-reader,
-.ui-device-mobile .ui-tpl-split {
+.ui-device-mobile .ui-tpl-split,
+.ui-device-mobile .ui-tpl-kanban,
+.ui-device-mobile .ui-tpl-sidebar,
+.ui-device-mobile .ui-tpl-topbar-grid,
+.ui-device-mobile .ui-tpl-bento,
+.ui-device-mobile .ui-tpl-spatial,
+.ui-device-mobile .ui-tpl-timeline,
+.ui-device-mobile .ui-tpl-docs,
+.ui-device-mobile .ui-tpl-analytics-kpis,
+.ui-device-mobile .ui-tpl-analytics-body,
+.ui-device-mobile .ui-tpl-map,
+.ui-device-mobile .ui-tpl-pricing,
+.ui-device-mobile .ui-tpl-finance-grid,
+.ui-device-mobile .ui-tpl-portfolio-grid,
+.ui-device-mobile .ui-tpl-animatic-grid {
   grid-template-columns: 1fr;
 }
-.ui-device-mobile .ui-tpl-kanban {
-  grid-template-columns: 1fr;
+.ui-device-mobile .ui-tpl-span-2 {
+  grid-column: span 1;
+}
+.ui-device-mobile .ui-tpl-sidebar-aside,
+.ui-device-mobile .ui-tpl-docs-nav,
+.ui-device-mobile .ui-tpl-map-list {
+  border-right: none;
+  border-bottom: var(--theme-border-subtle);
+}
+.ui-device-mobile .ui-tpl-spatial-rail {
+  flex-direction: row;
+  justify-content: center;
 }
 
 @media (max-width: 900px) {
   .ui-tpl-google-body,
-  .ui-tpl-social {
+  .ui-tpl-social,
+  .ui-tpl-docs {
     grid-template-columns: 1fr;
   }
   .ui-tpl-social-nav,
-  .ui-tpl-social-aside {
+  .ui-tpl-social-aside,
+  .ui-tpl-docs-outline {
     display: none;
+  }
+  .ui-tpl-docs-nav {
+    border-right: none;
+    border-bottom: var(--theme-border-subtle);
   }
 }
 
@@ -289,8 +717,32 @@
   .ui-tpl-aichat,
   .ui-tpl-reader,
   .ui-tpl-split,
-  .ui-tpl-kanban {
+  .ui-tpl-kanban,
+  .ui-tpl-sidebar,
+  .ui-tpl-topbar-grid,
+  .ui-tpl-bento,
+  .ui-tpl-spatial,
+  .ui-tpl-timeline,
+  .ui-tpl-analytics-kpis,
+  .ui-tpl-analytics-body,
+  .ui-tpl-map,
+  .ui-tpl-pricing,
+  .ui-tpl-finance-grid,
+  .ui-tpl-portfolio-grid,
+  .ui-tpl-animatic-grid {
     grid-template-columns: 1fr;
+  }
+  .ui-tpl-span-2 {
+    grid-column: span 1;
+  }
+  .ui-tpl-sidebar-aside,
+  .ui-tpl-map-list {
+    border-right: none;
+    border-bottom: var(--theme-border-subtle);
+  }
+  .ui-tpl-spatial-rail {
+    flex-direction: row;
+    justify-content: center;
   }
   .ui-tpl-aichat-side,
   .ui-tpl-reader-toc {

@@ -36,6 +36,7 @@
 @import "./presets/25_e_ink_paper.css";
 @import "./presets/26_swiss_modernism.css";
 @import "./presets/27_vaporwave.css";
+@import "./presets/28_dribbble_modern.css";
 
 /* 3. Default Fallback Binding (Only applies when data-theme is NOT specified) */
 :root:not([data-theme]),

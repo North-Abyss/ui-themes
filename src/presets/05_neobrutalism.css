@@ -93,3 +93,16 @@
   --theme-font-mono: var(--font-mono);
   --theme-backdrop: none;
 }
+
+/* Neo-Brutalism Hard Offset Shadows & Thick Crisp Borders */
+[data-theme="neobrutalism"] :is(.section-card, .ui-surface-card, .ui-tpl-post-card, .ui-tpl-knowledge-card, .ui-tpl-kanban-card, .bento-tile, .ui-app-frame),
+[data-theme="neobrutalism-dark"] :is(.section-card, .ui-surface-card, .ui-tpl-post-card, .ui-tpl-knowledge-card, .ui-tpl-kanban-card, .bento-tile, .ui-app-frame) {
+  border: var(--theme-border) !important;
+  box-shadow: var(--theme-shadow) !important;
+}
+
+[data-theme="neobrutalism"] :is(.btn, .form-input, .ui-tpl-google-bar),
+[data-theme="neobrutalism-dark"] :is(.btn, .form-input, .ui-tpl-google-bar) {
+  border: var(--theme-border) !important;
+  box-shadow: var(--theme-shadow-sm) !important;
+}

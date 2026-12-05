@@ -13,11 +13,13 @@
   --theme-bg: var(--pal-neutral-98);
   --theme-bg-subtle: var(--pal-neutral-95);
   
-  /* M3 Surface Container Hierarchy */
+  /* M3 5-Tier Tonal Surface Container Hierarchy */
+  --theme-surface-lowest: #FFFFFF;
   --theme-surface: var(--pal-neutral-99);
   --theme-surface-container-low: var(--pal-neutral-96);
   --theme-surface-container: var(--pal-neutral-94);
   --theme-surface-container-high: var(--pal-neutral-92);
+  --theme-surface-highest: var(--pal-neutral-87);
   --theme-surface-elevated: var(--theme-surface-container);
 
   --theme-text: var(--pal-neutral-10);
@@ -52,6 +54,28 @@
   --theme-backdrop: none;
 }
 
+/* Material 3 Tonal Elevation Physics */
+[data-theme="material3"] :is(.section-card, .ui-surface-card, .ui-tpl-post-card, .ui-tpl-knowledge-card, .ui-tpl-kanban-card),
+[data-theme="material3-light"] :is(.section-card, .ui-surface-card, .ui-tpl-post-card, .ui-tpl-knowledge-card, .ui-tpl-kanban-card),
+[data-theme="material3-dark"] :is(.section-card, .ui-surface-card, .ui-tpl-post-card, .ui-tpl-knowledge-card, .ui-tpl-kanban-card) {
+  background-color: var(--theme-surface-container-low) !important;
+  border-color: transparent !important;
+}
+
+[data-theme="material3"] :is(.ui-panel-subtle, .ui-tpl-kanban-col, .ui-tpl-social-aside, .ui-tpl-reader-toc),
+[data-theme="material3-light"] :is(.ui-panel-subtle, .ui-tpl-kanban-col, .ui-tpl-social-aside, .ui-tpl-reader-toc),
+[data-theme="material3-dark"] :is(.ui-panel-subtle, .ui-tpl-kanban-col, .ui-tpl-social-aside, .ui-tpl-reader-toc) {
+  background-color: var(--theme-surface-container) !important;
+}
+
+[data-theme="material3"] :is(.form-input, .ui-tpl-google-bar),
+[data-theme="material3-light"] :is(.form-input, .ui-tpl-google-bar),
+[data-theme="material3-dark"] :is(.form-input, .ui-tpl-google-bar) {
+  background-color: var(--theme-surface-container-high) !important;
+  border: none !important;
+  border-bottom: 2px solid var(--theme-primary) !important;
+}
+
 [data-theme="material3-dark"] {
   --theme-name: "Material 3 Dark";
   --theme-mode: dark;
@@ -59,10 +83,12 @@
   --theme-bg: var(--pal-neutral-6);
   --theme-bg-subtle: var(--pal-neutral-10);
 
+  --theme-surface-lowest: var(--pal-neutral-4, #0F0D13);
   --theme-surface: var(--pal-neutral-10);
   --theme-surface-container-low: var(--pal-neutral-12);
   --theme-surface-container: var(--pal-neutral-17);
   --theme-surface-container-high: var(--pal-neutral-22);
+  --theme-surface-highest: var(--pal-neutral-24);
   --theme-surface-elevated: var(--theme-surface-container);
 
   --theme-text: var(--pal-neutral-90);
@@ -94,4 +120,26 @@
   --theme-font: var(--font-sans);
   --theme-font-mono: var(--font-mono);
   --theme-backdrop: none;
+}
+
+/* Material 3 Tonal Elevation Physics */
+[data-theme="material3"] :is(.section-card, .ui-surface-card, .ui-tpl-post-card, .ui-tpl-knowledge-card, .ui-tpl-kanban-card),
+[data-theme="material3-light"] :is(.section-card, .ui-surface-card, .ui-tpl-post-card, .ui-tpl-knowledge-card, .ui-tpl-kanban-card),
+[data-theme="material3-dark"] :is(.section-card, .ui-surface-card, .ui-tpl-post-card, .ui-tpl-knowledge-card, .ui-tpl-kanban-card) {
+  background-color: var(--theme-surface-container-low) !important;
+  border-color: transparent !important;
+}
+
+[data-theme="material3"] :is(.ui-panel-subtle, .ui-tpl-kanban-col, .ui-tpl-social-aside, .ui-tpl-reader-toc),
+[data-theme="material3-light"] :is(.ui-panel-subtle, .ui-tpl-kanban-col, .ui-tpl-social-aside, .ui-tpl-reader-toc),
+[data-theme="material3-dark"] :is(.ui-panel-subtle, .ui-tpl-kanban-col, .ui-tpl-social-aside, .ui-tpl-reader-toc) {
+  background-color: var(--theme-surface-container) !important;
+}
+
+[data-theme="material3"] :is(.form-input, .ui-tpl-google-bar),
+[data-theme="material3-light"] :is(.form-input, .ui-tpl-google-bar),
+[data-theme="material3-dark"] :is(.form-input, .ui-tpl-google-bar) {
+  background-color: var(--theme-surface-container-high) !important;
+  border: none !important;
+  border-bottom: 2px solid var(--theme-primary) !important;
 }

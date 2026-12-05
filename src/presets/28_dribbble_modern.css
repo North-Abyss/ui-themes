@@ -1,0 +1,133 @@
+/**
+ * ==============================================================================
+ * Preset 28: Dribbble 2025-2026 Modern Studio (Volt Lime, Emerald Obsidian, Amber Editorial)
+ * Aesthetic: High-contrast editorial SaaS, crisp fintech obsidian, warm paper craft
+ * ==============================================================================
+ */
+
+[data-theme="volt-lime"] {
+  --theme-name: "Volt Lime (Nixtio)";
+  --theme-mode: light;
+  --theme-bg: #F6F6F3;
+  --theme-bg-subtle: #ECECE6;
+
+  --theme-surface: #FFFFFF;
+  --theme-surface-container: #F0F0EA;
+  --theme-surface-elevated: #FFFFFF;
+
+  --theme-text: #111111;
+  --theme-text-muted: #5C5C57;
+
+  --theme-primary: #C8F135;
+  --theme-primary-hover: #B8E222;
+  --theme-on-primary: #111111;
+  --theme-primary-container: #ECFCCB;
+  --theme-on-primary-container: #1A2E05;
+
+  --theme-secondary: #111111;
+  --theme-on-secondary: #FFFFFF;
+  --theme-secondary-container: #E5E5DF;
+
+  --theme-accent: #16A34A;
+  --theme-danger: #DC2626;
+  --theme-on-danger: #FFFFFF;
+
+  --theme-border: 1.5px solid #DEDED6;
+  --theme-border-subtle: 1px solid #EAEAE2;
+  --theme-border-radius: 16px;
+  --theme-btn-radius: 8px;
+
+  --theme-shadow-sm: 0 1px 3px rgba(17, 17, 17, 0.06);
+  --theme-shadow: 0 6px 20px rgba(17, 17, 17, 0.06);
+  --theme-shadow-hover: 0 10px 28px rgba(17, 17, 17, 0.10);
+
+  --theme-font: var(--font-sans);
+  --theme-font-mono: var(--font-mono);
+  --theme-backdrop: none;
+}
+
+[data-theme="emerald-obsidian"] {
+  --theme-name: "Emerald Obsidian";
+  --theme-mode: dark;
+  --theme-bg: #0B0D0E;
+  --theme-bg-subtle: #101417;
+
+  --theme-canvas-pattern: radial-gradient(circle at 20% 15%, rgba(16, 185, 129, 0.14) 0%, transparent 45%),
+                          radial-gradient(circle at 85% 80%, rgba(163, 230, 53, 0.10) 0%, transparent 48%);
+  --theme-canvas-size: 100% 100%;
+
+  --theme-surface: #13171A;
+  --theme-surface-container: #1B2126;
+  --theme-surface-elevated: #222A30;
+
+  --theme-text: #F8FAFC;
+  --theme-text-muted: #94A3B8;
+
+  --theme-primary: #10B981;
+  --theme-primary-hover: #34D399;
+  --theme-on-primary: #042F2E;
+  --theme-primary-container: rgba(16, 185, 129, 0.18);
+  --theme-on-primary-container: #A7F3D0;
+
+  --theme-secondary: #A3E635;
+  --theme-on-secondary: #1A2E05;
+  --theme-secondary-container: rgba(163, 230, 53, 0.16);
+
+  --theme-accent: #A3E635;
+  --theme-danger: #F87171;
+  --theme-on-danger: #450A0A;
+
+  --theme-border: 1px solid rgba(16, 185, 129, 0.24);
+  --theme-border-subtle: 1px solid rgba(255, 255, 255, 0.08);
+  --theme-border-radius: 16px;
+  --theme-btn-radius: 8px;
+
+  --theme-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --theme-shadow: 0 10px 30px rgba(0, 0, 0, 0.50);
+  --theme-shadow-hover: 0 14px 36px rgba(16, 185, 129, 0.16);
+
+  --theme-font: var(--font-sans);
+  --theme-font-mono: var(--font-mono);
+  --theme-backdrop: none;
+}
+
+[data-theme="amber-editorial"] {
+  --theme-name: "Amber Editorial";
+  --theme-mode: light;
+  --theme-bg: #FAF6F0;
+  --theme-bg-subtle: #F2ECE2;
+
+  --theme-surface: #FFFFFF;
+  --theme-surface-container: #F5EFE6;
+  --theme-surface-elevated: #FFFFFF;
+
+  --theme-text: #1C1917;
+  --theme-text-muted: #78716C;
+
+  --theme-primary: #B45309;
+  --theme-primary-hover: #92400E;
+  --theme-on-primary: #FFFFFF;
+  --theme-primary-container: #FEF3C7;
+  --theme-on-primary-container: #78350F;
+
+  --theme-secondary: #44403C;
+  --theme-on-secondary: #FFFFFF;
+  --theme-secondary-container: #E7E5E4;
+
+  --theme-accent: #EA580C;
+  --theme-danger: #DC2626;
+  --theme-on-danger: #FFFFFF;
+
+  --theme-border: 1px solid #E7DFD3;
+  --theme-border-subtle: 1px solid #EFE9DF;
+  --theme-border-radius: 12px;
+  --theme-btn-radius: 8px;
+
+  --theme-shadow-sm: 0 1px 3px rgba(28, 25, 23, 0.06);
+  --theme-shadow: 0 6px 20px rgba(28, 25, 23, 0.06);
+  --theme-shadow-hover: 0 10px 28px rgba(217, 119, 6, 0.12);
+
+  --theme-font: Georgia, "Times New Roman", serif;
+  --theme-font-mono: var(--font-mono);
+  --theme-backdrop: none;
+}

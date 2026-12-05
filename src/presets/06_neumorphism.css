@@ -78,7 +78,7 @@
 
   --theme-accent: #A855F7;
   --theme-danger: #F87171;
-  --theme-on-danger: #FFFFFF;
+  --theme-on-danger: #0F172A;
 
   --theme-border: none;
   --theme-border-subtle: none;
@@ -96,4 +96,29 @@
   --theme-font: var(--font-sans);
   --theme-font-mono: var(--font-mono);
   --theme-backdrop: none;
+}
+
+/* Neumorphism Borderless Convex Cards & Concave Inset Inputs */
+[data-theme="neumorphism"] :is(.section-card, .ui-surface-card, .ui-tpl-post-card, .ui-tpl-knowledge-card, .ui-tpl-kanban-card, .bento-tile, .btn),
+[data-theme="neu-light"] :is(.section-card, .ui-surface-card, .ui-tpl-post-card, .ui-tpl-knowledge-card, .ui-tpl-kanban-card, .bento-tile, .btn),
+[data-theme="neumorphism-dark"] :is(.section-card, .ui-surface-card, .ui-tpl-post-card, .ui-tpl-knowledge-card, .ui-tpl-kanban-card, .bento-tile, .btn),
+[data-theme="neu-dark"] :is(.section-card, .ui-surface-card, .ui-tpl-post-card, .ui-tpl-knowledge-card, .ui-tpl-kanban-card, .bento-tile, .btn) {
+  border: none !important;
+  box-shadow: var(--theme-shadow-sm) !important;
+}
+
+[data-theme="neumorphism"] :is(.section-card, .ui-surface-card),
+[data-theme="neu-light"] :is(.section-card, .ui-surface-card),
+[data-theme="neumorphism-dark"] :is(.section-card, .ui-surface-card),
+[data-theme="neu-dark"] :is(.section-card, .ui-surface-card) {
+  box-shadow: var(--theme-shadow) !important;
+}
+
+[data-theme="neumorphism"] :is(.form-input, .ui-tpl-google-bar, .ui-panel-subtle),
+[data-theme="neu-light"] :is(.form-input, .ui-tpl-google-bar, .ui-panel-subtle),
+[data-theme="neumorphism-dark"] :is(.form-input, .ui-tpl-google-bar, .ui-panel-subtle),
+[data-theme="neu-dark"] :is(.form-input, .ui-tpl-google-bar, .ui-panel-subtle) {
+  border: none !important;
+  background-color: var(--theme-bg) !important;
+  box-shadow: var(--theme-shadow-inset) !important;
 }
